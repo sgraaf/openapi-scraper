@@ -636,6 +636,44 @@
         }
       }
     },
+    "/cdn/snippets/{annotation_id}": {
+      "get": {
+        "summary": "Stream Snippet Image",
+        "description": "Stream the page image of the snippet with this annotation id.",
+        "operationId": "stream_snippet_image_cdn_snippets__annotation_id__get",
+        "parameters": [
+          {
+            "name": "annotation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Annotation Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/cdn/archive.org/{filename}": {
       "get": {
         "summary": "Ia Js Cdn",
@@ -4072,6 +4110,8 @@
                 "name",
                 "birth_date asc",
                 "birth_date desc",
+                "birth_timestamp asc",
+                "birth_timestamp desc",
                 "random",
                 "random asc",
                 "random desc",
@@ -4113,7 +4153,7 @@
           "search"
         ],
         "summary": "Search Editions Json",
-        "description": "Search for edition documents in the Solr index.\n\nSupports full-text search across edition fields (title, ISBN, publisher, etc.)\nand optional filtering by work key.",
+        "description": "Search for edition documents in the Solr index.\n\nSupports full-text search across edition fields (title, ISBN, publisher, etc.)\nand optional filtering by work key.\n\nLive availability and pricing are NOT in Solr; they are hydrated per response\nfrom the availability/acquisitions services (see HYDRATION_FIELDS). Opt into\nthem via `fields` (e.g. `fields=key,title,availability,price`) and filter by\nlive loan state via the `availability` param.",
         "operationId": "search_editions_json_search_editions_json_get",
         "parameters": [
           {
@@ -4201,6 +4241,97 @@
             "description": "Filter results to editions of a specific work."
           },
           {
+            "name": "availability",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "readable",
+                "borrowable",
+                "open"
+              ],
+              "type": "string",
+              "description": "Filter by LIVE availability, hydrated from the availability service at query time (NOT a Solr field): 'all' (default, no filter), 'open' (free to read now), 'borrowable' (a copy is available to borrow right now), or 'readable' (open or borrowable). Because live loan state is not indexed in Solr, this filters the current page AFTER hydration -- `numFound` reflects the pre-filter Solr count, so a page may return fewer than `limit` docs. Contrast the static, indexed `ebook_access` enum. Note: as elsewhere in OL, recognised crawler/bot traffic receives availability derived from the static `ebook_access` enum (to shield the availability service from crawl load), so for bots 'borrowable' reflects the indexed enum, not live loan state.",
+              "default": "all",
+              "title": "Availability"
+            },
+            "description": "Filter by LIVE availability, hydrated from the availability service at query time (NOT a Solr field): 'all' (default, no filter), 'open' (free to read now), 'borrowable' (a copy is available to borrow right now), or 'readable' (open or borrowable). Because live loan state is not indexed in Solr, this filters the current page AFTER hydration -- `numFound` reflects the pre-filter Solr count, so a page may return fewer than `limit` docs. Contrast the static, indexed `ebook_access` enum. Note: as elsewhere in OL, recognised crawler/bot traffic receives availability derived from the static `ebook_access` enum (to shield the availability service from crawl load), so for bots 'borrowable' reflects the indexed enum, not live loan state."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Filter by language using lowercase three-letter MARC language codes (case-sensitive, e.g. 'eng'). Multiple values OR within the field; blank values are ignored.",
+              "examples": [
+                [
+                  "eng"
+                ],
+                [
+                  "spa"
+                ],
+                [
+                  "eng",
+                  "spa"
+                ]
+              ],
+              "default": [],
+              "title": "Language"
+            },
+            "description": "Filter by language using lowercase three-letter MARC language codes (case-sensitive, e.g. 'eng'). Multiple values OR within the field; blank values are ignored."
+          },
+          {
+            "name": "ebook_access",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Filter by ebook access level. Multiple values OR within the field. Valid values: no_ebook, unclassified, printdisabled, borrowable, public.",
+              "examples": [
+                [
+                  "public"
+                ],
+                [
+                  "public",
+                  "borrowable"
+                ]
+              ],
+              "default": [],
+              "title": "Ebook Access"
+            },
+            "description": "Filter by ebook access level. Multiple values OR within the field. Valid values: no_ebook, unclassified, printdisabled, borrowable, public."
+          },
+          {
+            "name": "has_fulltext",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "true",
+                    "false"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter to editions that do (true) or do not (false) have fulltext available.",
+              "title": "Has Fulltext"
+            },
+            "description": "Filter to editions that do (true) or do not (false) have fulltext available."
+          },
+          {
             "name": "fields",
             "in": "query",
             "required": false,
@@ -4209,7 +4340,7 @@
               "items": {
                 "type": "string"
               },
-              "description": "The fields to return.",
+              "description": "The fields to return. Besides Solr fields, three live/computed fields can be opted into: acquisitions, availability, price (hydrated per response, not read from Solr).",
               "default": [
                 "cover_i",
                 "ebook_access",
@@ -4224,7 +4355,7 @@
               ],
               "title": "Fields"
             },
-            "description": "The fields to return."
+            "description": "The fields to return. Besides Solr fields, three live/computed fields can be opted into: acquisitions, availability, price (hydrated per response, not read from Solr)."
           },
           {
             "name": "sort",
@@ -4329,6 +4460,28 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/status.json": {
+      "get": {
+        "tags": [
+          "status"
+        ],
+        "summary": "Server Status",
+        "description": "Which build this process runs, so a deploy can poll until the new SHA is live.",
+        "operationId": "server_status_status_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerStatus"
                 }
               }
             }
@@ -5581,6 +5734,60 @@
         ],
         "title": "SearchResponse",
         "description": "The response from a (books) search query."
+      },
+      "ServerStatus": {
+        "properties": {
+          "software_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Software Version",
+            "description": "Full git SHA this process is running"
+          },
+          "python_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Python Version"
+          },
+          "host": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Host",
+            "description": "Hostname, which is the pod name on Kubernetes"
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time",
+            "description": "When this process started"
+          }
+        },
+        "type": "object",
+        "title": "ServerStatus"
       },
       "TasksSeries": {
         "properties": {
