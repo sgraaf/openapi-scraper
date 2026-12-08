@@ -3928,13 +3928,13 @@
         }
       }
     },
-    "/api/v1/tasks/config": {
+    "/api/v1/system_model/config": {
       "get": {
         "tags": [
-          "tasks"
+          "system_model"
         ],
-        "summary": "Get Task Config",
-        "operationId": "get_task_config_api_v1_tasks_config_get",
+        "summary": "Get System Model Config",
+        "operationId": "get_system_model_config_api_v1_system_model_config_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -3952,18 +3952,18 @@
         ]
       }
     },
-    "/api/v1/tasks/config/update": {
+    "/api/v1/system_model/config/update": {
       "post": {
         "tags": [
-          "tasks"
+          "system_model"
         ],
-        "summary": "Update Task Config",
-        "operationId": "update_task_config_api_v1_tasks_config_update_post",
+        "summary": "Update System Model Config",
+        "operationId": "update_system_model_config_api_v1_system_model_config_update_post",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TaskConfigForm"
+                "$ref": "#/components/schemas/SystemModelConfigForm"
               }
             }
           },
@@ -3996,13 +3996,13 @@
         ]
       }
     },
-    "/api/v1/tasks/title/completions": {
+    "/api/v1/system_model/title/completions": {
       "post": {
         "tags": [
-          "tasks"
+          "system_model"
         ],
         "summary": "Generate Title",
-        "operationId": "generate_title_api_v1_tasks_title_completions_post",
+        "operationId": "generate_title_api_v1_system_model_title_completions_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -4042,13 +4042,13 @@
         ]
       }
     },
-    "/api/v1/tasks/follow_up/completions": {
+    "/api/v1/system_model/follow_up/completions": {
       "post": {
         "tags": [
-          "tasks"
+          "system_model"
         ],
         "summary": "Generate Follow Ups",
-        "operationId": "generate_follow_ups_api_v1_tasks_follow_up_completions_post",
+        "operationId": "generate_follow_ups_api_v1_system_model_follow_up_completions_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -4088,13 +4088,13 @@
         ]
       }
     },
-    "/api/v1/tasks/tags/completions": {
+    "/api/v1/system_model/tags/completions": {
       "post": {
         "tags": [
-          "tasks"
+          "system_model"
         ],
         "summary": "Generate Chat Tags",
-        "operationId": "generate_chat_tags_api_v1_tasks_tags_completions_post",
+        "operationId": "generate_chat_tags_api_v1_system_model_tags_completions_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -4134,13 +4134,13 @@
         ]
       }
     },
-    "/api/v1/tasks/image_prompt/completions": {
+    "/api/v1/system_model/image_prompt/completions": {
       "post": {
         "tags": [
-          "tasks"
+          "system_model"
         ],
         "summary": "Generate Image Prompt",
-        "operationId": "generate_image_prompt_api_v1_tasks_image_prompt_completions_post",
+        "operationId": "generate_image_prompt_api_v1_system_model_image_prompt_completions_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -4180,13 +4180,13 @@
         ]
       }
     },
-    "/api/v1/tasks/queries/completions": {
+    "/api/v1/system_model/queries/completions": {
       "post": {
         "tags": [
-          "tasks"
+          "system_model"
         ],
         "summary": "Generate Queries",
-        "operationId": "generate_queries_api_v1_tasks_queries_completions_post",
+        "operationId": "generate_queries_api_v1_system_model_queries_completions_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -4226,13 +4226,13 @@
         ]
       }
     },
-    "/api/v1/tasks/auto/completions": {
+    "/api/v1/system_model/auto/completions": {
       "post": {
         "tags": [
-          "tasks"
+          "system_model"
         ],
         "summary": "Generate Autocompletion",
-        "operationId": "generate_autocompletion_api_v1_tasks_auto_completions_post",
+        "operationId": "generate_autocompletion_api_v1_system_model_auto_completions_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -4272,13 +4272,13 @@
         ]
       }
     },
-    "/api/v1/tasks/emoji/completions": {
+    "/api/v1/system_model/emoji/completions": {
       "post": {
         "tags": [
-          "tasks"
+          "system_model"
         ],
         "summary": "Generate Emoji",
-        "operationId": "generate_emoji_api_v1_tasks_emoji_completions_post",
+        "operationId": "generate_emoji_api_v1_system_model_emoji_completions_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -4318,13 +4318,13 @@
         ]
       }
     },
-    "/api/v1/tasks/moa/completions": {
+    "/api/v1/system_model/moa/completions": {
       "post": {
         "tags": [
-          "tasks"
+          "system_model"
         ],
         "summary": "Generate Moa Response",
-        "operationId": "generate_moa_response_api_v1_tasks_moa_completions_post",
+        "operationId": "generate_moa_response_api_v1_system_model_moa_completions_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -5611,6 +5611,76 @@
         ]
       }
     },
+    "/api/v1/retrieval/reindex": {
+      "get": {
+        "tags": [
+          "retrieval"
+        ],
+        "summary": "Get Reindex Status",
+        "operationId": "get_reindex_status_api_v1_retrieval_reindex_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "retrieval"
+        ],
+        "summary": "Start Reindex",
+        "operationId": "start_reindex_api_v1_retrieval_reindex_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/retrieval/reindex/stop": {
+      "post": {
+        "tags": [
+          "retrieval"
+        ],
+        "summary": "Stop Reindex",
+        "operationId": "stop_reindex_api_v1_retrieval_reindex_stop_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/retrieval/reset/db": {
       "post": {
         "tags": [
@@ -5623,7 +5693,10 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Reset Vector Db Api V1 Retrieval Reset Db Post"
+                }
               }
             }
           }
@@ -5960,6 +6033,101 @@
         ]
       }
     },
+    "/api/v1/configs/connections/catalog": {
+      "get": {
+        "tags": [
+          "configs"
+        ],
+        "summary": "Get Connections Catalog",
+        "description": "The providers an admin can add as a connection.",
+        "operationId": "get_connections_catalog_api_v1_configs_connections_catalog_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/configs/connectors/catalog": {
+      "get": {
+        "tags": [
+          "configs"
+        ],
+        "summary": "Get Connectors Catalog",
+        "description": "The MCP servers an admin can add as a connector.",
+        "operationId": "get_connectors_catalog_api_v1_configs_connectors_catalog_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/configs/connectors/auth": {
+      "post": {
+        "tags": [
+          "configs"
+        ],
+        "summary": "Get Connector Auth",
+        "description": "How an MCP server wants to be signed in to, read from the server itself.\n\nOAuth when it points to an authorization server, in the MCP authorization spec's order: `oauth_2.1_cimd` if that\nserver takes Client ID Metadata Documents and Open WebUI is served over HTTPS, `oauth_2.1` if it takes dynamic\nclient registration, else `oauth_2.1_static`. Otherwise `bearer` if an anonymous request is refused, else `none`.",
+        "operationId": "get_connector_auth_api_v1_configs_connectors_auth_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectorAuthForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/configs/oauth/clients/register": {
       "post": {
         "tags": [
@@ -6022,13 +6190,13 @@
         }
       }
     },
-    "/api/v1/configs/tool_servers": {
+    "/api/v1/configs/connectors": {
       "get": {
         "tags": [
           "configs"
         ],
         "summary": "Get Tool Servers Config",
-        "operationId": "get_tool_servers_config_api_v1_configs_tool_servers_get",
+        "operationId": "get_tool_servers_config_api_v1_configs_connectors_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -6052,7 +6220,7 @@
           "configs"
         ],
         "summary": "Set Tool Servers Config",
-        "operationId": "set_tool_servers_config_api_v1_configs_tool_servers_post",
+        "operationId": "set_tool_servers_config_api_v1_configs_connectors_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -6203,14 +6371,14 @@
         ]
       }
     },
-    "/api/v1/configs/tool_servers/verify": {
+    "/api/v1/configs/connectors/verify": {
       "post": {
         "tags": [
           "configs"
         ],
         "summary": "Verify Tool Servers Config",
         "description": "Verify the connection to the tool server.",
-        "operationId": "verify_tool_servers_config_api_v1_configs_tool_servers_verify_post",
+        "operationId": "verify_tool_servers_config_api_v1_configs_connectors_verify_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -8253,6 +8421,38 @@
               "default": 1,
               "title": "Page"
             }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role"
+            }
+          },
+          {
+            "name": "group_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Group Id"
+            }
           }
         ],
         "responses": {
@@ -8730,6 +8930,76 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/user/profile/banner": {
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Update User Profile Banner By Session User",
+        "operationId": "update_user_profile_banner_by_session_user_api_v1_users_user_profile_banner_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_update_user_profile_banner_by_session_user_api_v1_users_user_profile_banner_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserProfileBannerResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Delete User Profile Banner By Session User",
+        "operationId": "delete_user_profile_banner_by_session_user_api_v1_users_user_profile_banner_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserProfileBannerResponse"
                 }
               }
             }
@@ -9225,6 +9495,51 @@
         }
       }
     },
+    "/api/v1/users/{user_id}/profile/banner": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Get User Profile Banner By Id",
+        "operationId": "get_user_profile_banner_by_id_api_v1_users__user_id__profile_banner_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/users/{user_id}/active": {
       "get": {
         "tags": [
@@ -9558,6 +9873,120 @@
             "schema": {
               "type": "string",
               "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/activity/": {
+      "get": {
+        "tags": [
+          "activity"
+        ],
+        "summary": "Get Activity",
+        "operationId": "get_activity_api_v1_activity__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 5,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "show",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "chats",
+                    "automations",
+                    "tasks",
+                    "channels",
+                    "comments",
+                    "notes",
+                    "calendar",
+                    "knowledge",
+                    "workspace",
+                    "teams"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Show"
+            }
+          },
+          {
+            "name": "actor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "me",
+                    "people",
+                    "agents"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Actor"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "const": "last_activity",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sort"
             }
           }
         ],
@@ -14061,6 +14490,65 @@
         }
       }
     },
+    "/api/v1/chats/{id}/messages": {
+      "post": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Add Chat Messages By Id",
+        "description": "Append new messages without reading or returning the whole chat; stored ids are left untouched.",
+        "operationId": "add_chat_messages_by_id_api_v1_chats__id__messages_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessagesForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Add Chat Messages By Id Api V1 Chats  Id  Messages Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/chats/{id}/messages/{message_id}": {
       "post": {
         "tags": [
@@ -15230,7 +15718,8 @@
                 "skill",
                 "tool",
                 "note",
-                "chat"
+                "chat",
+                "task"
               ],
               "type": "string",
               "title": "Resource Type"
@@ -15293,7 +15782,8 @@
                 "skill",
                 "tool",
                 "note",
-                "chat"
+                "chat",
+                "task"
               ],
               "type": "string",
               "title": "Resource Type"
@@ -15367,7 +15857,8 @@
                 "skill",
                 "tool",
                 "note",
-                "chat"
+                "chat",
+                "task"
               ],
               "type": "string",
               "title": "Resource Type"
@@ -18964,7 +19455,7 @@
           "knowledge"
         ],
         "summary": "Reindex Knowledge Base Metadata Embeddings",
-        "description": "Batch embed all existing knowledge bases. Admin only.\n\nNOTE: We intentionally do NOT use Depends(get_async_session) here.\nThis endpoint loops through ALL knowledge bases and calls embed_knowledge_base_metadata()\nfor each one, making N external embedding API calls. Holding a session during\nthis entire operation would exhaust the connection pool.",
+        "description": "Batch embed all existing knowledge bases. Admin only.",
         "operationId": "reindex_knowledge_base_metadata_embeddings_api_v1_knowledge_metadata_reindex_post",
         "responses": {
           "200": {
@@ -23010,6 +23501,147 @@
         }
       }
     },
+    "/api/v1/mcp/{server_id}": {
+      "get": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Open Stream",
+        "operationId": "open_stream_api_v1_mcp__server_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Handle Server",
+        "operationId": "handle_server_api_v1_mcp__server_id__post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Server Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mcp": {
+      "get": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Open Stream",
+        "operationId": "open_stream_api_v1_mcp_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Handle Tools",
+        "operationId": "handle_tools_api_v1_mcp_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "turn",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Turn"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/skills/": {
       "get": {
         "tags": [
@@ -25656,6 +26288,23 @@
               "default": 1,
               "title": "Page"
             }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Query"
+            }
           }
         ],
         "responses": {
@@ -26321,7 +26970,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UserIdsForm"
+                "$ref": "#/components/schemas/open_webui__models__groups__UserIdsForm"
               }
             }
           }
@@ -26386,7 +27035,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UserIdsForm"
+                "$ref": "#/components/schemas/open_webui__models__groups__UserIdsForm"
               }
             }
           }
@@ -26583,6 +27232,1710 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GroupMembersResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/": {
+      "get": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Get Teams",
+        "operationId": "get_teams_api_v1_teams__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "archived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Archived"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TeamResponse"
+                  },
+                  "title": "Response Get Teams Api V1 Teams  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/create": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Create Team",
+        "operationId": "create_team_api_v1_teams_create_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/teams/all": {
+      "get": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Get All Teams",
+        "operationId": "get_all_teams_api_v1_teams_all_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TeamResponse"
+                  },
+                  "type": "array",
+                  "title": "Response Get All Teams Api V1 Teams All Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/teams/joinable": {
+      "get": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Get Joinable Teams",
+        "operationId": "get_joinable_teams_api_v1_teams_joinable_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TeamResponse"
+                  },
+                  "type": "array",
+                  "title": "Response Get Joinable Teams Api V1 Teams Joinable Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/teams/id/{id}": {
+      "get": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Get Team By Id",
+        "operationId": "get_team_by_id_api_v1_teams_id__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/id/{id}/info": {
+      "get": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Get Team Info By Id",
+        "operationId": "get_team_info_by_id_api_v1_teams_id__id__info_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamInfoResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/id/{id}/members": {
+      "get": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Get Team Members",
+        "operationId": "get_team_members_api_v1_teams_id__id__members_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Query"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamMemberListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/id/{id}/items": {
+      "get": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Get Team Items",
+        "operationId": "get_team_items_api_v1_teams_id__id__items_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/id/{id}/update": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Update Team By Id",
+        "operationId": "update_team_by_id_api_v1_teams_id__id__update_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/id/{id}/members/add": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Add Team Members",
+        "operationId": "add_team_members_api_v1_teams_id__id__members_add_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/open_webui__routers__teams__UserIdsForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/id/{id}/join": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Join Team By Id",
+        "operationId": "join_team_by_id_api_v1_teams_id__id__join_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/id/{id}/members/remove": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Remove Team Members",
+        "operationId": "remove_team_members_api_v1_teams_id__id__members_remove_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/open_webui__routers__teams__UserIdsForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TeamResponse"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Remove Team Members Api V1 Teams Id  Id  Members Remove Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/id/{id}/members/role": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Update Team Member Role",
+        "operationId": "update_team_member_role_api_v1_teams_id__id__members_role_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberRoleForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/id/{id}/archive": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Archive Team By Id",
+        "operationId": "archive_team_by_id_api_v1_teams_id__id__archive_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/id/{id}/restore": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Restore Team By Id",
+        "operationId": "restore_team_by_id_api_v1_teams_id__id__restore_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teams/id/{id}/delete": {
+      "delete": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Delete Team By Id",
+        "operationId": "delete_team_by_id_api_v1_teams_id__id__delete_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Delete Team By Id Api V1 Teams Id  Id  Delete Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/": {
+      "get": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Get Tasks",
+        "operationId": "get_tasks_api_v1_tasks__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "folder_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Folder Id"
+            }
+          },
+          {
+            "name": "assigned_to_me",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Assigned To Me"
+            }
+          },
+          {
+            "name": "created_by_me",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Created By Me"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "backlog",
+                  "todo",
+                  "in_progress",
+                  "waiting",
+                  "done",
+                  "canceled",
+                  "none"
+                ],
+                "type": "string"
+              },
+              "default": [],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Priority"
+            }
+          },
+          {
+            "name": "assignee_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Assignee Id"
+            }
+          },
+          {
+            "name": "folder",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Folder"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Tag"
+            }
+          },
+          {
+            "name": "updated_at_gte",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Updated At Gte"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "updated_at",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "sort_dir",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string",
+              "default": "desc",
+              "title": "Sort Dir"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/assignees": {
+      "get": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Get Task Assignees",
+        "description": "Who a task in this folder can be assigned to: everyone who can edit the folder.",
+        "operationId": "get_task_assignees_api_v1_tasks_assignees_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "folder_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Folder Id"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 256,
+              "default": "",
+              "title": "Query"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/tags": {
+      "get": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Get Task Tag Counts",
+        "description": "Tags on the tasks the user can read, or a folder's, with how many carry each; for filters and pickers.",
+        "operationId": "get_task_tag_counts_api_v1_tasks_tags_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "folder_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Folder Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/count": {
+      "get": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Count Folder Tasks",
+        "description": "How many tasks a folder and its subfolders hold; they go with the folder when it's deleted.",
+        "operationId": "count_folder_tasks_api_v1_tasks_count_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "folder_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Folder Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/create": {
+      "post": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Create Task",
+        "operationId": "create_task_api_v1_tasks_create_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/tasks/id/{id}": {
+      "get": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Get Task By Id",
+        "operationId": "get_task_by_id_api_v1_tasks_id__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/id/{id}/tags": {
+      "get": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Get Task Tags",
+        "operationId": "get_task_tags_api_v1_tasks_id__id__tags_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TagModel"
+                  },
+                  "title": "Response Get Task Tags Api V1 Tasks Id  Id  Tags Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Add Task Tag",
+        "operationId": "add_task_tag_api_v1_tasks_id__id__tags_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskTagForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TagModel"
+                  },
+                  "title": "Response Add Task Tag Api V1 Tasks Id  Id  Tags Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Remove Task Tag",
+        "operationId": "remove_task_tag_api_v1_tasks_id__id__tags_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskTagForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TagModel"
+                  },
+                  "title": "Response Remove Task Tag Api V1 Tasks Id  Id  Tags Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Update Task Tag Color",
+        "operationId": "update_task_tag_color_api_v1_tasks_id__id__tags_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskTagColorForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TagModel"
+                  },
+                  "title": "Response Update Task Tag Color Api V1 Tasks Id  Id  Tags Patch"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/id/{id}/update": {
+      "post": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Update Task By Id",
+        "operationId": "update_task_by_id_api_v1_tasks_id__id__update_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskUpdateForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/id/{id}/delete": {
+      "delete": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Delete Task By Id",
+        "operationId": "delete_task_by_id_api_v1_tasks_id__id__delete_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Delete Task By Id Api V1 Tasks Id  Id  Delete Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/id/{id}/history": {
+      "get": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Get Task History",
+        "operationId": "get_task_history_api_v1_tasks_id__id__history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TaskHistoryResponse"
+                  },
+                  "title": "Response Get Task History Api V1 Tasks Id  Id  History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/id/{id}/chats": {
+      "get": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Get Task Chats",
+        "description": "The chats started from this task that the caller can open, newest first.",
+        "operationId": "get_task_chats_api_v1_tasks_id__id__chats_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TaskChatResponse"
+                  },
+                  "title": "Response Get Task Chats Api V1 Tasks Id  Id  Chats Get"
                 }
               }
             }
@@ -28856,6 +31209,42 @@
               ],
               "title": "Model Id"
             }
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Start timestamp (epoch)",
+              "title": "Start Date"
+            },
+            "description": "Start timestamp (epoch)"
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "End timestamp (epoch)",
+              "title": "End Date"
+            },
+            "description": "End timestamp (epoch)"
           }
         ],
         "responses": {
@@ -29044,6 +31433,22 @@
                 }
               ],
               "title": "Model Id"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Query"
             }
           }
         ],
@@ -32712,6 +35117,51 @@
         ]
       }
     },
+    "/api/v1/machines/access/check": {
+      "post": {
+        "tags": [
+          "machines"
+        ],
+        "summary": "Check Machine Access",
+        "description": "Return the given users and groups that cannot use a machine the caller can use.",
+        "operationId": "check_machine_access_api_v1_machines_access_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccessCheckForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/machines/{server_id}/chats/{chat_id}/{path}": {
       "get": {
         "tags": [
@@ -34221,6 +36671,42 @@
               "default": "desc",
               "title": "Direction"
             }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Query"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "success",
+                    "error"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
           }
         ],
         "responses": {
@@ -34313,7 +36799,7 @@
           "calendars"
         ],
         "summary": "Get Calendars",
-        "description": "List user's calendars (owned + shared), plus a virtual Scheduled Tasks calendar\nwhen automations are available.",
+        "description": "List user's calendars (owned + shared), each with its owner and whether the user\ncan change it, plus a virtual Scheduled Tasks calendar when automations are available.",
         "operationId": "get_calendars_api_v1_calendars__get",
         "responses": {
           "200": {
@@ -34322,7 +36808,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/CalendarModel"
+                    "$ref": "#/components/schemas/CalendarAccessResponse"
                   },
                   "type": "array",
                   "title": "Response Get Calendars Api V1 Calendars  Get"
@@ -34363,6 +36849,149 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CalendarModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/subscribe": {
+      "post": {
+        "tags": [
+          "calendars"
+        ],
+        "summary": "Subscribe Calendar",
+        "description": "Create a read-only calendar from an iCal link. It is fetched once now, then refreshed in the background.",
+        "operationId": "subscribe_calendar_api_v1_calendars_subscribe_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarSubscribeForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/caldav/discover": {
+      "post": {
+        "tags": [
+          "calendars"
+        ],
+        "summary": "Discover Caldav Calendars",
+        "description": "List a CalDAV account's calendars, marking the ones already connected. Saves nothing.",
+        "operationId": "discover_caldav_calendars_api_v1_calendars_caldav_discover_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalDAVAccountForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/caldav/connect": {
+      "post": {
+        "tags": [
+          "calendars"
+        ],
+        "summary": "Connect Caldav Calendars",
+        "description": "Add the chosen calendars of a CalDAV account. Each is synced once now, then in the background.",
+        "operationId": "connect_caldav_calendars_api_v1_calendars_caldav_connect_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalDAVConnectForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CalendarModel"
+                  },
+                  "type": "array",
+                  "title": "Response Connect Caldav Calendars Api V1 Calendars Caldav Connect Post"
                 }
               }
             }
@@ -34930,6 +37559,359 @@
                 "schema": {
                   "$ref": "#/components/schemas/CalendarModel"
                 }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendars/{calendar_id}/refresh": {
+      "post": {
+        "tags": [
+          "calendars"
+        ],
+        "summary": "Refresh Calendar",
+        "description": "Fetch a subscribed or CalDAV calendar's events now. A failure is returned in data.source.error.",
+        "operationId": "refresh_calendar_api_v1_calendars__calendar_id__refresh_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "calendar_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Calendar Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendars/{calendar_id}/password": {
+      "post": {
+        "tags": [
+          "calendars"
+        ],
+        "summary": "Update Caldav Password",
+        "description": "Replace a CalDAV calendar's password, then sync it.",
+        "operationId": "update_caldav_password_api_v1_calendars__calendar_id__password_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "calendar_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Calendar Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalDAVPasswordForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendars/{calendar_id}/import": {
+      "post": {
+        "tags": [
+          "calendars"
+        ],
+        "summary": "Import Calendar File",
+        "description": "Copy an .ics file's events into a calendar. Importing the same file again updates them.",
+        "operationId": "import_calendar_file_api_v1_calendars__calendar_id__import_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "calendar_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Calendar Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_import_calendar_file_api_v1_calendars__calendar_id__import_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendars/{calendar_id}/publish": {
+      "post": {
+        "tags": [
+          "calendars"
+        ],
+        "summary": "Publish Calendar",
+        "description": "Publish a calendar as an iCal link, or reset the link so the old one stops working.",
+        "operationId": "publish_calendar_api_v1_calendars__calendar_id__publish_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "calendar_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Calendar Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "calendars"
+        ],
+        "summary": "Unpublish Calendar",
+        "operationId": "unpublish_calendar_api_v1_calendars__calendar_id__publish_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "calendar_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Calendar Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendars/{calendar_id}/publish/{token}.ics": {
+      "get": {
+        "tags": [
+          "calendars"
+        ],
+        "summary": "Get Published Calendar",
+        "description": "Public: the token in the URL is the credential.",
+        "operationId": "get_published_calendar_api_v1_calendars__calendar_id__publish__token__ics_get",
+        "parameters": [
+          {
+            "name": "calendar_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Calendar Id"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "tags": [
+          "calendars"
+        ],
+        "summary": "Get Published Calendar",
+        "description": "Public: the token in the URL is the credential.",
+        "operationId": "get_published_calendar_api_v1_calendars__calendar_id__publish__token__ics_get",
+        "parameters": [
+          {
+            "name": "calendar_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Calendar Id"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           },
@@ -35820,10 +38802,10 @@
         }
       }
     },
-    "/api/tasks/stop/{task_id}": {
+    "/api/v1/runs/{run_id}/cancel": {
       "post": {
-        "summary": "Stop Task Endpoint",
-        "operationId": "stop_task_endpoint_api_tasks_stop__task_id__post",
+        "summary": "Cancel Run Endpoint",
+        "operationId": "cancel_run_endpoint_api_v1_runs__run_id__cancel_post",
         "security": [
           {
             "HTTPBearer": []
@@ -35831,12 +38813,12 @@
         ],
         "parameters": [
           {
-            "name": "task_id",
+            "name": "run_id",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "title": "Task Id"
+              "title": "Run Id"
             }
           }
         ],
@@ -35862,10 +38844,10 @@
         }
       }
     },
-    "/api/tasks": {
+    "/api/v1/runs": {
       "get": {
-        "summary": "List Tasks Endpoint",
-        "operationId": "list_tasks_endpoint_api_tasks_get",
+        "summary": "List Runs Endpoint",
+        "operationId": "list_runs_endpoint_api_v1_runs_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -35883,10 +38865,10 @@
         ]
       }
     },
-    "/api/tasks/chat/{chat_id}": {
+    "/api/v1/chats/{chat_id}/runs": {
       "get": {
-        "summary": "List Tasks By Chat Id Endpoint",
-        "operationId": "list_tasks_by_chat_id_endpoint_api_tasks_chat__chat_id__get",
+        "summary": "List Runs By Chat Id Endpoint",
+        "operationId": "list_runs_by_chat_id_endpoint_api_v1_chats__chat_id__runs_get",
         "security": [
           {
             "HTTPBearer": []
@@ -35925,10 +38907,10 @@
         }
       }
     },
-    "/api/tasks/chat/{chat_id}/resume": {
+    "/api/v1/chats/{chat_id}/runs/resume": {
       "post": {
         "summary": "Resume Temporary Chat",
-        "operationId": "resume_temporary_chat_api_tasks_chat__chat_id__resume_post",
+        "operationId": "resume_temporary_chat_api_v1_chats__chat_id__runs_resume_post",
         "security": [
           {
             "HTTPBearer": []
@@ -35979,10 +38961,10 @@
         }
       }
     },
-    "/api/tasks/chat/{chat_id}/stop": {
+    "/api/v1/chats/{chat_id}/runs/cancel": {
       "post": {
-        "summary": "Stop Tasks By Chat Id Endpoint",
-        "operationId": "stop_tasks_by_chat_id_endpoint_api_tasks_chat__chat_id__stop_post",
+        "summary": "Cancel Runs By Chat Id Endpoint",
+        "operationId": "cancel_runs_by_chat_id_endpoint_api_v1_chats__chat_id__runs_cancel_post",
         "security": [
           {
             "HTTPBearer": []
@@ -36327,6 +39309,44 @@
         }
       }
     },
+    "/oauth/clients/{client_id}/metadata": {
+      "get": {
+        "summary": "Oauth Client Metadata",
+        "description": "The Client ID Metadata Document an authorization server fetches for a CIMD connector.",
+        "operationId": "oauth_client_metadata_oauth_clients__client_id__metadata_get",
+        "parameters": [
+          {
+            "name": "client_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Client Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/oauth/clients/{client_id}/callback": {
       "get": {
         "summary": "Oauth Client Callback",
@@ -36621,6 +39641,28 @@
   },
   "components": {
     "schemas": {
+      "AccessCheckForm": {
+        "properties": {
+          "machine_id": {
+            "type": "string",
+            "title": "Machine Id"
+          },
+          "principals": {
+            "items": {
+              "$ref": "#/components/schemas/AccessPrincipal"
+            },
+            "type": "array",
+            "maxItems": 256,
+            "title": "Principals"
+          }
+        },
+        "type": "object",
+        "required": [
+          "machine_id",
+          "principals"
+        ],
+        "title": "AccessCheckForm"
+      },
       "AccessGrantModel": {
         "properties": {
           "id": {
@@ -36704,10 +39746,37 @@
             "type": "boolean",
             "title": "Allow Groups",
             "default": true
+          },
+          "allow_teams": {
+            "type": "boolean",
+            "title": "Allow Teams",
+            "default": true
           }
         },
         "type": "object",
         "title": "AccessGrantsPermissions"
+      },
+      "AccessPrincipal": {
+        "properties": {
+          "principal_type": {
+            "type": "string",
+            "enum": [
+              "user",
+              "group"
+            ],
+            "title": "Principal Type"
+          },
+          "principal_id": {
+            "type": "string",
+            "title": "Principal Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "principal_type",
+          "principal_id"
+        ],
+        "title": "AccessPrincipal"
       },
       "ActiveFolderResponse": {
         "properties": {
@@ -36810,6 +39879,17 @@
               }
             ],
             "title": "Path"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
           }
         },
         "type": "object",
@@ -37102,6 +40182,18 @@
             ],
             "title": "Automation Max Concurrent"
           },
+          "AUTOMATION_CODE_TIMEOUT": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Automation Code Timeout"
+          },
           "ENABLE_AUTOMATIONS": {
             "type": "boolean",
             "title": "Enable Automations"
@@ -37114,6 +40206,16 @@
           "ENABLE_CHANNELS": {
             "type": "boolean",
             "title": "Enable Channels"
+          },
+          "ENABLE_TEAMS": {
+            "type": "boolean",
+            "title": "Enable Teams",
+            "default": false
+          },
+          "ENABLE_TASKS": {
+            "type": "boolean",
+            "title": "Enable Tasks",
+            "default": false
           },
           "ENABLE_COMMENTS": {
             "type": "boolean",
@@ -37143,6 +40245,21 @@
           "ENABLE_CALENDAR": {
             "type": "boolean",
             "title": "Enable Calendar"
+          },
+          "ENABLE_CALENDAR_SUBSCRIPTIONS": {
+            "type": "boolean",
+            "title": "Enable Calendar Subscriptions",
+            "default": true
+          },
+          "ENABLE_CALENDAR_PUBLISHING": {
+            "type": "boolean",
+            "title": "Enable Calendar Publishing",
+            "default": true
+          },
+          "ENABLE_CALENDAR_CALDAV": {
+            "type": "boolean",
+            "title": "Enable Calendar Caldav",
+            "default": true
           },
           "ENABLE_MEMORIES": {
             "type": "boolean",
@@ -37204,6 +40321,16 @@
               }
             ],
             "title": "Tool Output Max Chars"
+          },
+          "ENABLE_TOOL_SANDBOX": {
+            "type": "boolean",
+            "title": "Enable Tool Sandbox",
+            "default": false
+          },
+          "TOOL_SANDBOX_ENGINE": {
+            "type": "string",
+            "title": "Tool Sandbox Engine",
+            "default": "monty"
           },
           "ENABLE_NOTES": {
             "type": "boolean",
@@ -37801,20 +40928,30 @@
         ],
         "title": "AutomationAccessGrantsForm"
       },
-      "AutomationData": {
+      "AutomationCodeAction": {
         "properties": {
-          "prompt": {
+          "type": {
             "type": "string",
-            "title": "Prompt"
+            "const": "code",
+            "title": "Type",
+            "default": "code"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "args": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Args"
           },
           "model_id": {
             "type": "string",
             "title": "Model Id"
-          },
-          "rrule": {
-            "type": "string",
-            "title": "Rrule",
-            "default": ""
           },
           "machine": {
             "anyOf": [
@@ -37836,21 +40973,69 @@
               }
             ]
           },
-          "webhook": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AutomationWebhook"
-              },
-              {
-                "type": "null"
-              }
-            ]
+          "tools": {
+            "items": {
+              "$ref": "#/components/schemas/AutomationTool"
+            },
+            "type": "array",
+            "title": "Tools",
+            "default": []
           }
         },
         "type": "object",
         "required": [
-          "prompt",
+          "code",
           "model_id"
+        ],
+        "title": "AutomationCodeAction",
+        "description": "Python run without a model on every trigger; a prompt it sends goes to `target` with `model_id`."
+      },
+      "AutomationData": {
+        "properties": {
+          "triggers": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/AutomationSchedule"
+                },
+                {
+                  "$ref": "#/components/schemas/AutomationWebhook"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "schedule": "#/components/schemas/AutomationSchedule",
+                  "webhook": "#/components/schemas/AutomationWebhook"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Triggers",
+            "default": []
+          },
+          "action": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AutomationPromptAction"
+              },
+              {
+                "$ref": "#/components/schemas/AutomationCodeAction"
+              }
+            ],
+            "title": "Action",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "code": "#/components/schemas/AutomationCodeAction",
+                "prompt": "#/components/schemas/AutomationPromptAction"
+              }
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "action"
         ],
         "title": "AutomationData"
       },
@@ -37897,6 +41082,17 @@
             ],
             "title": "Is Active",
             "default": true
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
           }
         },
         "type": "object",
@@ -37929,6 +41125,50 @@
           "server_id"
         ],
         "title": "AutomationMachineConfig"
+      },
+      "AutomationPromptAction": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "prompt",
+            "title": "Type",
+            "default": "prompt"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "machine": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AutomationMachineConfig"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AutomationTarget"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "prompt",
+          "model_id"
+        ],
+        "title": "AutomationPromptAction"
       },
       "AutomationResponse": {
         "properties": {
@@ -37997,6 +41237,26 @@
               }
             ],
             "title": "Next Run At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "state": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
           },
           "created_at": {
             "type": "integer",
@@ -38132,6 +41392,17 @@
             ],
             "title": "Error"
           },
+          "output": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output"
+          },
           "created_at": {
             "type": "integer",
             "title": "Created At"
@@ -38145,6 +41416,25 @@
           "created_at"
         ],
         "title": "AutomationRunModel"
+      },
+      "AutomationSchedule": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "schedule",
+            "title": "Type",
+            "default": "schedule"
+          },
+          "rrule": {
+            "type": "string",
+            "title": "Rrule"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rrule"
+        ],
+        "title": "AutomationSchedule"
       },
       "AutomationTarget": {
         "properties": {
@@ -38215,8 +41505,39 @@
         "type": "object",
         "title": "AutomationTarget"
       },
+      "AutomationTool": {
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "title": "Namespace"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "source": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "namespace",
+          "name",
+          "source"
+        ],
+        "title": "AutomationTool",
+        "description": "A tool a code action calls, resolved in the chat that created it."
+      },
       "AutomationWebhook": {
         "properties": {
+          "type": {
+            "type": "string",
+            "const": "webhook",
+            "title": "Type",
+            "default": "webhook"
+          },
           "token": {
             "anyOf": [
               {
@@ -38411,6 +41732,20 @@
         ],
         "title": "BatchProcessFilesResult"
       },
+      "Body_import_calendar_file_api_v1_calendars__calendar_id__import_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_import_calendar_file_api_v1_calendars__calendar_id__import_post"
+      },
       "Body_import_skills_api_v1_skills_import_post": {
         "properties": {
           "files": {
@@ -38474,6 +41809,20 @@
           "file"
         ],
         "title": "Body_transcription_api_v1_audio_transcriptions_post"
+      },
+      "Body_update_user_profile_banner_by_session_user_api_v1_users_user_profile_banner_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_update_user_profile_banner_by_session_user_api_v1_users_user_profile_banner_post"
       },
       "Body_upload_file_api_v1_files__post": {
         "properties": {
@@ -38551,6 +41900,102 @@
         ],
         "title": "Body_upload_pipeline_api_v1_pipelines_upload_post"
       },
+      "CalDAVAccountForm": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "username",
+          "password"
+        ],
+        "title": "CalDAVAccountForm"
+      },
+      "CalDAVCalendarForm": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "name"
+        ],
+        "title": "CalDAVCalendarForm"
+      },
+      "CalDAVConnectForm": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password"
+          },
+          "calendars": {
+            "items": {
+              "$ref": "#/components/schemas/CalDAVCalendarForm"
+            },
+            "type": "array",
+            "title": "Calendars"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "username",
+          "password",
+          "calendars"
+        ],
+        "title": "CalDAVConnectForm"
+      },
+      "CalDAVPasswordForm": {
+        "properties": {
+          "password": {
+            "type": "string",
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "password"
+        ],
+        "title": "CalDAVPasswordForm"
+      },
       "CalendarAccessGrantsForm": {
         "properties": {
           "access_grants": {
@@ -38567,6 +42012,106 @@
           "access_grants"
         ],
         "title": "CalendarAccessGrantsForm"
+      },
+      "CalendarAccessResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "is_default": {
+            "type": "boolean",
+            "title": "Is Default",
+            "default": false
+          },
+          "is_system": {
+            "type": "boolean",
+            "title": "Is System",
+            "default": false
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta"
+          },
+          "access_grants": {
+            "items": {
+              "$ref": "#/components/schemas/AccessGrantModel"
+            },
+            "type": "array",
+            "title": "Access Grants"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "integer",
+            "title": "Updated At"
+          },
+          "user": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/open_webui__models__users__UserResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "write_access": {
+            "type": "boolean",
+            "title": "Write Access",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "user_id",
+          "name",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "CalendarAccessResponse"
       },
       "CalendarEventAttendeeModel": {
         "properties": {
@@ -39353,6 +42898,41 @@
           "updated_at"
         ],
         "title": "CalendarModel"
+      },
+      "CalendarSubscribeForm": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "title": "CalendarSubscribeForm"
       },
       "CalendarUpdateForm": {
         "properties": {
@@ -40387,7 +43967,18 @@
             ],
             "title": "Folder Id"
           },
-          "tasks": {
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          },
+          "todos": {
             "anyOf": [
               {
                 "items": {},
@@ -40397,7 +43988,7 @@
                 "type": "null"
               }
             ],
-            "title": "Tasks"
+            "title": "Todos"
           },
           "summary": {
             "anyOf": [
@@ -40437,7 +44028,7 @@
             "type": "boolean",
             "title": "Write Access"
           },
-          "task_ids": {
+          "run_ids": {
             "anyOf": [
               {
                 "items": {
@@ -40449,7 +44040,21 @@
                 "type": "null"
               }
             ],
-            "title": "Task Ids"
+            "title": "Run Ids"
+          },
+          "stream_sequences": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stream Sequences"
           }
         },
         "type": "object",
@@ -40652,7 +44257,8 @@
             "enum": [
               "bm25",
               "embeddings",
-              "decisions"
+              "decisions",
+              "structured_outputs"
             ],
             "title": "Tool Search Engine",
             "default": "bm25"
@@ -40684,6 +44290,11 @@
             "title": "Tool Search Decisions Prompt",
             "default": ""
           },
+          "TOOL_SEARCH_STRUCTURED_OUTPUTS_MODEL": {
+            "type": "string",
+            "title": "Tool Search Structured Outputs Model",
+            "default": ""
+          },
           "TOOL_SEARCH_DEFER_THRESHOLD": {
             "type": "integer",
             "title": "Tool Search Defer Threshold",
@@ -40706,6 +44317,16 @@
             "type": "boolean",
             "title": "Tool Search List Tools",
             "default": true
+          },
+          "ENABLE_PROGRAMMATIC_TOOL_CALLING": {
+            "type": "boolean",
+            "title": "Enable Programmatic Tool Calling",
+            "default": false
+          },
+          "PROGRAMMATIC_TOOL_CALLING_TIMEOUT": {
+            "type": "integer",
+            "title": "Programmatic Tool Calling Timeout",
+            "default": 30
           }
         },
         "type": "object",
@@ -40836,7 +44457,8 @@
             "enum": [
               "bm25",
               "embeddings",
-              "decisions"
+              "decisions",
+              "structured_outputs"
             ],
             "title": "Tool Search Engine",
             "default": "bm25"
@@ -40868,6 +44490,11 @@
             "title": "Tool Search Decisions Prompt",
             "default": ""
           },
+          "TOOL_SEARCH_STRUCTURED_OUTPUTS_MODEL": {
+            "type": "string",
+            "title": "Tool Search Structured Outputs Model",
+            "default": ""
+          },
           "TOOL_SEARCH_DEFER_THRESHOLD": {
             "type": "integer",
             "title": "Tool Search Defer Threshold",
@@ -40890,6 +44517,16 @@
             "type": "boolean",
             "title": "Tool Search List Tools",
             "default": true
+          },
+          "ENABLE_PROGRAMMATIC_TOOL_CALLING": {
+            "type": "boolean",
+            "title": "Enable Programmatic Tool Calling",
+            "default": false
+          },
+          "PROGRAMMATIC_TOOL_CALLING_TIMEOUT": {
+            "type": "integer",
+            "title": "Programmatic Tool Calling Timeout",
+            "default": 30
           },
           "DEFAULT_TOOL_PERMISSIONS_AUTO_PROMPT": {
             "type": "string",
@@ -40960,6 +44597,17 @@
               }
             ],
             "title": "Folder Id"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
           }
         },
         "type": "object",
@@ -41024,6 +44672,17 @@
               }
             ],
             "title": "Folder Id"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
           },
           "meta": {
             "anyOf": [
@@ -41479,7 +45138,18 @@
             ],
             "title": "Folder Id"
           },
-          "tasks": {
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          },
+          "todos": {
             "anyOf": [
               {
                 "items": {},
@@ -41489,7 +45159,7 @@
                 "type": "null"
               }
             ],
-            "title": "Tasks"
+            "title": "Todos"
           },
           "summary": {
             "anyOf": [
@@ -42106,7 +45776,8 @@
               "skill",
               "tool",
               "note",
-              "chat"
+              "chat",
+              "task"
             ],
             "title": "Resource Type"
           },
@@ -42637,6 +46308,17 @@
             ],
             "title": "Docling Api Key"
           },
+          "DOCLING_API_TIMEOUT": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Docling Api Timeout"
+          },
           "DOCLING_PARAMS": {
             "anyOf": [
               {
@@ -43129,6 +46811,19 @@
           "ENABLE_BASE_MODELS_CACHE"
         ],
         "title": "ConnectionsConfigForm"
+      },
+      "ConnectorAuthForm": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "title": "ConnectorAuthForm"
       },
       "ContentForm": {
         "properties": {
@@ -44280,6 +47975,11 @@
             "title": "Encrypted Channels",
             "default": false
           },
+          "teams": {
+            "type": "boolean",
+            "title": "Teams",
+            "default": false
+          },
           "folders": {
             "type": "boolean",
             "title": "Folders",
@@ -45176,6 +48876,28 @@
               }
             ],
             "title": "Parent Id"
+          },
+          "machine_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Machine Id"
+          },
+          "directory": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Directory"
           },
           "is_expanded": {
             "type": "boolean",
@@ -46431,6 +50153,17 @@
           "role": {
             "type": "string",
             "title": "Role"
+          },
+          "profile_banner_image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Banner Image Url"
           },
           "bio": {
             "anyOf": [
@@ -48066,6 +51799,31 @@
         ],
         "title": "Manifest"
       },
+      "MemberRoleForm": {
+        "properties": {
+          "user_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "User Ids",
+            "default": []
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "member",
+              "owner"
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "title": "MemberRoleForm"
+      },
       "MemoryModel": {
         "properties": {
           "id": {
@@ -48095,6 +51853,17 @@
               }
             ],
             "title": "Path"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
           },
           "content": {
             "type": "string",
@@ -49149,6 +52918,23 @@
           "etag"
         ],
         "title": "MessageWithReactionsResponse"
+      },
+      "MessagesForm": {
+        "properties": {
+          "messages": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Messages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "messages"
+        ],
+        "title": "MessagesForm"
       },
       "MfaChallengeForm": {
         "properties": {
@@ -51362,6 +55148,17 @@
             ],
             "title": "Client Secret"
           },
+          "auth_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Auth Type"
+          },
           "oauth_server_url": {
             "anyOf": [
               {
@@ -53552,6 +57349,20 @@
       },
       "RouterModelDecisionsConfig": {
         "properties": {
+          "engine": {
+            "type": "string",
+            "enum": [
+              "decisions",
+              "structured_outputs"
+            ],
+            "title": "Engine",
+            "default": "decisions"
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id",
+            "default": ""
+          },
           "api_base_url": {
             "type": "string",
             "title": "Api Base Url",
@@ -54087,6 +57898,17 @@
             ],
             "title": "Permissions"
           },
+          "profile_banner_image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Banner Image Url"
+          },
           "bio": {
             "anyOf": [
               {
@@ -54406,6 +58228,11 @@
           "folders": {
             "type": "boolean",
             "title": "Folders",
+            "default": false
+          },
+          "automations": {
+            "type": "boolean",
+            "title": "Automations",
             "default": false
           },
           "public_chats": {
@@ -55301,6 +59128,14 @@
           "SUBAGENTS_SYSTEM_PROMPT": {
             "type": "string",
             "title": "Subagents System Prompt"
+          },
+          "SUBAGENTS_MODEL_IDS": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Subagents Model Ids",
+            "default": []
           }
         },
         "type": "object",
@@ -55442,11 +59277,109 @@
         ],
         "title": "SyncDiffResponse"
       },
+      "SyncFunctionForm": {
+        "properties": {
+          "version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version Id"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/FunctionMeta"
+          },
+          "valves": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valves"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active",
+            "default": false
+          },
+          "is_global": {
+            "type": "boolean",
+            "title": "Is Global",
+            "default": false
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "content",
+          "meta"
+        ],
+        "title": "SyncFunctionForm"
+      },
       "SyncFunctionsForm": {
         "properties": {
           "functions": {
             "items": {
-              "$ref": "#/components/schemas/FunctionWithValvesModel"
+              "$ref": "#/components/schemas/SyncFunctionForm"
             },
             "type": "array",
             "title": "Functions",
@@ -55469,6 +59402,168 @@
         },
         "type": "object",
         "title": "SyncModelsForm"
+      },
+      "SystemModelConfigForm": {
+        "properties": {
+          "SYSTEM_MODEL": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Model"
+          },
+          "SYSTEM_MODEL_EXTERNAL": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Model External"
+          },
+          "SYSTEM_MODEL_PARAMS": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Model Params"
+          },
+          "TITLE_GENERATION_MODEL": {
+            "type": "string",
+            "title": "Title Generation Model",
+            "default": ""
+          },
+          "FOLLOW_UP_GENERATION_MODEL": {
+            "type": "string",
+            "title": "Follow Up Generation Model",
+            "default": ""
+          },
+          "TAGS_GENERATION_MODEL": {
+            "type": "string",
+            "title": "Tags Generation Model",
+            "default": ""
+          },
+          "QUERY_GENERATION_MODEL": {
+            "type": "string",
+            "title": "Query Generation Model",
+            "default": ""
+          },
+          "AUTOCOMPLETE_GENERATION_MODEL": {
+            "type": "string",
+            "title": "Autocomplete Generation Model",
+            "default": ""
+          },
+          "ENABLE_TITLE_GENERATION": {
+            "type": "boolean",
+            "title": "Enable Title Generation"
+          },
+          "TITLE_GENERATION_PROMPT_TEMPLATE": {
+            "type": "string",
+            "title": "Title Generation Prompt Template"
+          },
+          "IMAGE_PROMPT_GENERATION_PROMPT_TEMPLATE": {
+            "type": "string",
+            "title": "Image Prompt Generation Prompt Template"
+          },
+          "ENABLE_AUTOCOMPLETE_GENERATION": {
+            "type": "boolean",
+            "title": "Enable Autocomplete Generation"
+          },
+          "AUTOCOMPLETE_GENERATION_INPUT_MAX_LENGTH": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Autocomplete Generation Input Max Length"
+          },
+          "AUTOCOMPLETE_GENERATION_PROMPT_TEMPLATE": {
+            "type": "string",
+            "title": "Autocomplete Generation Prompt Template"
+          },
+          "TAGS_GENERATION_PROMPT_TEMPLATE": {
+            "type": "string",
+            "title": "Tags Generation Prompt Template"
+          },
+          "FOLLOW_UP_GENERATION_PROMPT_TEMPLATE": {
+            "type": "string",
+            "title": "Follow Up Generation Prompt Template"
+          },
+          "ENABLE_FOLLOW_UP_GENERATION": {
+            "type": "boolean",
+            "title": "Enable Follow Up Generation"
+          },
+          "ENABLE_TAGS_GENERATION": {
+            "type": "boolean",
+            "title": "Enable Tags Generation"
+          },
+          "ENABLE_SEARCH_QUERY_GENERATION": {
+            "type": "boolean",
+            "title": "Enable Search Query Generation"
+          },
+          "ENABLE_RETRIEVAL_QUERY_GENERATION": {
+            "type": "boolean",
+            "title": "Enable Retrieval Query Generation"
+          },
+          "QUERY_GENERATION_PROMPT_TEMPLATE": {
+            "type": "string",
+            "title": "Query Generation Prompt Template"
+          },
+          "TOOLS_FUNCTION_CALLING_PROMPT_TEMPLATE": {
+            "type": "string",
+            "title": "Tools Function Calling Prompt Template"
+          },
+          "ENABLE_VOICE_MODE_PROMPT": {
+            "type": "boolean",
+            "title": "Enable Voice Mode Prompt"
+          },
+          "VOICE_MODE_PROMPT_TEMPLATE": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice Mode Prompt Template"
+          }
+        },
+        "type": "object",
+        "required": [
+          "SYSTEM_MODEL",
+          "SYSTEM_MODEL_EXTERNAL",
+          "ENABLE_TITLE_GENERATION",
+          "TITLE_GENERATION_PROMPT_TEMPLATE",
+          "IMAGE_PROMPT_GENERATION_PROMPT_TEMPLATE",
+          "ENABLE_AUTOCOMPLETE_GENERATION",
+          "AUTOCOMPLETE_GENERATION_PROMPT_TEMPLATE",
+          "TAGS_GENERATION_PROMPT_TEMPLATE",
+          "FOLLOW_UP_GENERATION_PROMPT_TEMPLATE",
+          "ENABLE_FOLLOW_UP_GENERATION",
+          "ENABLE_TAGS_GENERATION",
+          "ENABLE_SEARCH_QUERY_GENERATION",
+          "ENABLE_RETRIEVAL_QUERY_GENERATION",
+          "QUERY_GENERATION_PROMPT_TEMPLATE",
+          "TOOLS_FUNCTION_CALLING_PROMPT_TEMPLATE",
+          "ENABLE_VOICE_MODE_PROMPT",
+          "VOICE_MODE_PROMPT_TEMPLATE"
+        ],
+        "title": "SystemModelConfigForm"
       },
       "TTSConfigForm": {
         "properties": {
@@ -55685,9 +59780,36 @@
         ],
         "title": "TagModel"
       },
-      "TaskConfigForm": {
+      "TaskChatResponse": {
         "properties": {
-          "TASK_MODEL": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "updated_at": {
+            "type": "integer",
+            "title": "Updated At"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "last_read_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Read At"
+          },
+          "snippet": {
             "anyOf": [
               {
                 "type": "string"
@@ -55696,9 +59818,28 @@
                 "type": "null"
               }
             ],
-            "title": "Task Model"
+            "title": "Snippet"
           },
-          "TASK_MODEL_EXTERNAL": {
+          "active": {
+            "type": "boolean",
+            "title": "Active",
+            "default": false
+          },
+          "pending_approval": {
+            "type": "boolean",
+            "title": "Pending Approval",
+            "default": false
+          },
+          "archived": {
+            "type": "boolean",
+            "title": "Archived",
+            "default": false
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "owner_name": {
             "anyOf": [
               {
                 "type": "string"
@@ -55707,9 +59848,181 @@
                 "type": "null"
               }
             ],
-            "title": "Task Model External"
+            "title": "Owner Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "updated_at",
+          "created_at",
+          "user_id"
+        ],
+        "title": "TaskChatResponse"
+      },
+      "TaskForm": {
+        "properties": {
+          "folder_id": {
+            "type": "string",
+            "title": "Folder Id"
           },
-          "TASK_MODEL_PARAMS": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "urgent",
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "assignee_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee Id"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "folder_id",
+          "title"
+        ],
+        "title": "TaskForm"
+      },
+      "TaskHistoryResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "task_id": {
+            "type": "string",
+            "title": "Task Id"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "old_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Old Value"
+          },
+          "new_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Value"
+          },
+          "old_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Old Name"
+          },
+          "new_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Name"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "user": {
             "anyOf": [
               {
                 "additionalProperties": true,
@@ -55719,76 +60032,67 @@
                 "type": "null"
               }
             ],
-            "title": "Task Model Params"
+            "title": "User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "task_id",
+          "field",
+          "created_at"
+        ],
+        "title": "TaskHistoryResponse"
+      },
+      "TaskListResponse": {
+        "properties": {
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/TaskResponse"
+            },
+            "type": "array",
+            "title": "Tasks"
           },
-          "ENABLE_TITLE_GENERATION": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "has_more": {
             "type": "boolean",
-            "title": "Enable Title Generation"
-          },
-          "TITLE_GENERATION_PROMPT_TEMPLATE": {
+            "title": "Has More"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tasks",
+          "total",
+          "has_more"
+        ],
+        "title": "TaskListResponse"
+      },
+      "TaskResponse": {
+        "properties": {
+          "id": {
             "type": "string",
-            "title": "Title Generation Prompt Template"
+            "title": "Id"
           },
-          "IMAGE_PROMPT_GENERATION_PROMPT_TEMPLATE": {
+          "folder_id": {
             "type": "string",
-            "title": "Image Prompt Generation Prompt Template"
+            "title": "Folder Id"
           },
-          "ENABLE_AUTOCOMPLETE_GENERATION": {
-            "type": "boolean",
-            "title": "Enable Autocomplete Generation"
+          "number": {
+            "type": "integer",
+            "title": "Number"
           },
-          "AUTOCOMPLETE_GENERATION_INPUT_MAX_LENGTH": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Autocomplete Generation Input Max Length"
-          },
-          "AUTOCOMPLETE_GENERATION_PROMPT_TEMPLATE": {
+          "user_id": {
             "type": "string",
-            "title": "Autocomplete Generation Prompt Template"
+            "title": "User Id"
           },
-          "TAGS_GENERATION_PROMPT_TEMPLATE": {
+          "title": {
             "type": "string",
-            "title": "Tags Generation Prompt Template"
+            "title": "Title"
           },
-          "FOLLOW_UP_GENERATION_PROMPT_TEMPLATE": {
-            "type": "string",
-            "title": "Follow Up Generation Prompt Template"
-          },
-          "ENABLE_FOLLOW_UP_GENERATION": {
-            "type": "boolean",
-            "title": "Enable Follow Up Generation"
-          },
-          "ENABLE_TAGS_GENERATION": {
-            "type": "boolean",
-            "title": "Enable Tags Generation"
-          },
-          "ENABLE_SEARCH_QUERY_GENERATION": {
-            "type": "boolean",
-            "title": "Enable Search Query Generation"
-          },
-          "ENABLE_RETRIEVAL_QUERY_GENERATION": {
-            "type": "boolean",
-            "title": "Enable Retrieval Query Generation"
-          },
-          "QUERY_GENERATION_PROMPT_TEMPLATE": {
-            "type": "string",
-            "title": "Query Generation Prompt Template"
-          },
-          "TOOLS_FUNCTION_CALLING_PROMPT_TEMPLATE": {
-            "type": "string",
-            "title": "Tools Function Calling Prompt Template"
-          },
-          "ENABLE_VOICE_MODE_PROMPT": {
-            "type": "boolean",
-            "title": "Enable Voice Mode Prompt"
-          },
-          "VOICE_MODE_PROMPT_TEMPLATE": {
+          "description": {
             "anyOf": [
               {
                 "type": "string"
@@ -55797,30 +60101,716 @@
                 "type": "null"
               }
             ],
-            "title": "Voice Mode Prompt Template"
+            "title": "Description"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "assignee_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee Id"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "status_at": {
+            "type": "integer",
+            "title": "Status At"
+          },
+          "status_durations": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Durations"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "canceled_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canceled At"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "integer",
+            "title": "Updated At"
+          },
+          "folder": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder"
+          },
+          "user": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User"
+          },
+          "assignee": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee"
+          },
+          "chat_count": {
+            "type": "integer",
+            "title": "Chat Count",
+            "default": 0
+          },
+          "write_access": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Write Access"
+          },
+          "tags": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Tags",
+            "default": []
           }
         },
         "type": "object",
         "required": [
-          "TASK_MODEL",
-          "TASK_MODEL_EXTERNAL",
-          "ENABLE_TITLE_GENERATION",
-          "TITLE_GENERATION_PROMPT_TEMPLATE",
-          "IMAGE_PROMPT_GENERATION_PROMPT_TEMPLATE",
-          "ENABLE_AUTOCOMPLETE_GENERATION",
-          "AUTOCOMPLETE_GENERATION_PROMPT_TEMPLATE",
-          "TAGS_GENERATION_PROMPT_TEMPLATE",
-          "FOLLOW_UP_GENERATION_PROMPT_TEMPLATE",
-          "ENABLE_FOLLOW_UP_GENERATION",
-          "ENABLE_TAGS_GENERATION",
-          "ENABLE_SEARCH_QUERY_GENERATION",
-          "ENABLE_RETRIEVAL_QUERY_GENERATION",
-          "QUERY_GENERATION_PROMPT_TEMPLATE",
-          "TOOLS_FUNCTION_CALLING_PROMPT_TEMPLATE",
-          "ENABLE_VOICE_MODE_PROMPT",
-          "VOICE_MODE_PROMPT_TEMPLATE"
+          "id",
+          "folder_id",
+          "number",
+          "user_id",
+          "title",
+          "status",
+          "status_at",
+          "created_at",
+          "updated_at"
         ],
-        "title": "TaskConfigForm"
+        "title": "TaskResponse"
+      },
+      "TaskTagColorForm": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "color": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "title": "Color"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "color"
+        ],
+        "title": "TaskTagColorForm"
+      },
+      "TaskTagForm": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "TaskTagForm"
+      },
+      "TaskUpdateForm": {
+        "properties": {
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "urgent",
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "assignee_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee Id"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          }
+        },
+        "type": "object",
+        "title": "TaskUpdateForm",
+        "description": "Every field is optional: a missing field stays as it is, and null clears it."
+      },
+      "TeamForm": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identifier"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "is_private": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Private"
+          },
+          "permissions": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TeamPermissions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "TeamForm"
+      },
+      "TeamInfoResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "TeamInfoResponse"
+      },
+      "TeamMemberListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TeamMemberUserResponse"
+            },
+            "type": "array",
+            "title": "Items",
+            "default": []
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "TeamMemberListResponse"
+      },
+      "TeamMemberUserResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role"
+        ],
+        "title": "TeamMemberUserResponse"
+      },
+      "TeamPermissions": {
+        "properties": {
+          "manage_team": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "member",
+                  "owner"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manage Team"
+          },
+          "manage_pins": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "member",
+                  "owner"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manage Pins"
+          },
+          "manage_members": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "member",
+                  "owner"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manage Members"
+          }
+        },
+        "type": "object",
+        "title": "TeamPermissions",
+        "description": "What owners may open to all members, each set to the lowest team role allowed, as Linear's team\nsecuritySettings are. Unset means owners only; archiving, deleting, moving and roles stay with owners."
+      },
+      "TeamResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identifier"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "is_private": {
+            "type": "boolean",
+            "title": "Is Private",
+            "default": true
+          },
+          "permissions": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Permissions"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "integer",
+            "title": "Updated At"
+          },
+          "archived_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
+          },
+          "archived_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived By"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "deleted_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted By"
+          },
+          "member_count": {
+            "type": "integer",
+            "title": "Member Count",
+            "default": 0
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "user_id",
+          "name",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "TeamResponse"
       },
       "TokenExchangeForm": {
         "properties": {
@@ -57072,6 +62062,14 @@
             "type": "array",
             "title": "Group Ids",
             "default": []
+          },
+          "team_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Team Ids",
+            "default": []
           }
         },
         "type": "object",
@@ -57147,26 +62145,6 @@
         ],
         "title": "UserIdNameStatusResponse"
       },
-      "UserIdsForm": {
-        "properties": {
-          "user_ids": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "User Ids"
-          }
-        },
-        "type": "object",
-        "title": "UserIdsForm"
-      },
       "UserInfoListResponse": {
         "properties": {
           "users": {
@@ -57238,6 +62216,17 @@
           "role": {
             "type": "string",
             "title": "Role"
+          },
+          "profile_banner_image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Banner Image Url"
           },
           "bio": {
             "anyOf": [
@@ -57566,6 +62555,23 @@
         ],
         "title": "UserPermissions"
       },
+      "UserProfileBannerResponse": {
+        "properties": {
+          "profile_banner_image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Banner Image Url"
+          }
+        },
+        "type": "object",
+        "title": "UserProfileBannerResponse"
+      },
       "UserProfileImageResponse": {
         "properties": {
           "id": {
@@ -57893,6 +62899,17 @@
           },
           "period": {
             "$ref": "#/components/schemas/UserUsagePeriod"
+          },
+          "first_message_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Message At"
           }
         },
         "type": "object",
@@ -57965,6 +62982,11 @@
           "total_chats": {
             "type": "integer",
             "title": "Total Chats",
+            "default": 0
+          },
+          "period_chats": {
+            "type": "integer",
+            "title": "Period Chats",
             "default": 0
           },
           "active_days": {
@@ -59167,6 +64189,26 @@
         ],
         "title": "UserResponse"
       },
+      "open_webui__models__groups__UserIdsForm": {
+        "properties": {
+          "user_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Ids"
+          }
+        },
+        "type": "object",
+        "title": "UserIdsForm"
+      },
       "open_webui__models__messages__MessageForm": {
         "properties": {
           "temp_id": {
@@ -59853,6 +64895,20 @@
         },
         "type": "object",
         "title": "OpenAIConfigForm"
+      },
+      "open_webui__routers__teams__UserIdsForm": {
+        "properties": {
+          "user_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "User Ids",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "UserIdsForm"
       },
       "open_webui__routers__templates__CreateForm": {
         "properties": {
