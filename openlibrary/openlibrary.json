@@ -432,139 +432,11 @@
         }
       }
     },
-    "/books/{olid}/{slug}/borrow": {
-      "post": {
-        "summary": "Borrow",
-        "description": "Called when the user wants to borrow the edition. Mirrors the legacy\nweb.py borrow.GET/POST handler, passing fastapi=True so the interstitial\nrender branch knows to render itself for a standalone page (no site\nstylesheet/JS bundle loaded) rather than for the web.py request cycle.",
-        "operationId": "borrow_books__olid___slug__borrow_post",
-        "parameters": [
-          {
-            "name": "olid",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Olid"
-            }
-          },
-          {
-            "name": "slug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Slug"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "get": {
-        "summary": "Borrow",
-        "description": "Called when the user wants to borrow the edition. Mirrors the legacy\nweb.py borrow.GET/POST handler, passing fastapi=True so the interstitial\nrender branch knows to render itself for a standalone page (no site\nstylesheet/JS bundle loaded) rather than for the web.py request cycle.",
-        "operationId": "borrow_books__olid___slug__borrow_get",
-        "parameters": [
-          {
-            "name": "olid",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Olid"
-            }
-          },
-          {
-            "name": "slug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Slug"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/borrow/ia/{ocaid}": {
       "get": {
         "summary": "Checkout With Ocaid Get",
         "description": "Redirect shim: translates an IA identifier into the canonical OL\n/borrow URL. Mirrors the legacy web.py checkout_with_ocaid.GET, which\nredirects rather than forwarding in-process -- unlike POST below, this\nis browser-navigable, so it should land on (and become bookmarkable at)\nthe canonical URL rather than staying on this one.",
         "operationId": "checkout_with_ocaid_get_borrow_ia__ocaid__get",
-        "parameters": [
-          {
-            "name": "ocaid",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Ocaid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "summary": "Checkout With Ocaid Post",
-        "description": "Forwards a borrow request to the canonical /borrow route above.\nMirrors the legacy web.py checkout_with_ocaid.POST, which does the same\nin-process (calling borrow().POST(...) directly) rather than\nredirecting -- a POST isn't bookmarked, so there's nothing to gain by\nround-tripping through the browser first.",
-        "operationId": "checkout_with_ocaid_post_borrow_ia__ocaid__post",
         "parameters": [
           {
             "name": "ocaid",
@@ -868,6 +740,315 @@
         }
       }
     },
+    "/books/{olid}/covers.json": {
+      "get": {
+        "tags": [
+          "covers"
+        ],
+        "summary": "Edition Covers",
+        "operationId": "edition_covers_books__olid__covers_json_get",
+        "security": [
+          {
+            "APIKeyCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "olid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^OL\\d+M$",
+              "title": "Olid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoverManagerState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "covers"
+        ],
+        "summary": "Edition Covers Save",
+        "operationId": "edition_covers_save_books__olid__covers_json_post",
+        "security": [
+          {
+            "APIKeyCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "olid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^OL\\d+M$",
+              "title": "Olid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_edition_covers_save_books__olid__covers_json_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveCoversResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/works/{olid}/covers.json": {
+      "get": {
+        "tags": [
+          "covers"
+        ],
+        "summary": "Work Covers",
+        "operationId": "work_covers_works__olid__covers_json_get",
+        "security": [
+          {
+            "APIKeyCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "olid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^OL\\d+W$",
+              "title": "Olid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoverManagerState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "covers"
+        ],
+        "summary": "Work Covers Save",
+        "operationId": "work_covers_save_works__olid__covers_json_post",
+        "security": [
+          {
+            "APIKeyCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "olid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^OL\\d+W$",
+              "title": "Olid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_work_covers_save_works__olid__covers_json_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveCoversResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/authors/{olid}/photos.json": {
+      "get": {
+        "tags": [
+          "covers"
+        ],
+        "summary": "Author Photos",
+        "operationId": "author_photos_authors__olid__photos_json_get",
+        "security": [
+          {
+            "APIKeyCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "olid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^OL\\d+A$",
+              "title": "Olid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoverManagerState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "covers"
+        ],
+        "summary": "Author Photos Save",
+        "operationId": "author_photos_save_authors__olid__photos_json_post",
+        "security": [
+          {
+            "APIKeyCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "olid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^OL\\d+A$",
+              "title": "Olid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_author_photos_save_authors__olid__photos_json_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveCoversResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/import/preview.json": {
       "get": {
         "tags": [
@@ -1057,6 +1238,96 @@
                     "$ref": "#/components/schemas/Language"
                   },
                   "title": "Response List Languages Languages Json Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats/lists.json": {
+      "get": {
+        "summary": "Lists Series",
+        "description": "The counts behind /stats/lists as aligned daily series.",
+        "operationId": "lists_series_stats_lists_json_get",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 400,
+              "exclusiveMinimum": 0,
+              "description": "How many days up to today.",
+              "default": 90,
+              "title": "Days"
+            },
+            "description": "How many days up to today."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivitySeries"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats/series.json": {
+      "get": {
+        "summary": "Series Series",
+        "description": "The counts behind /stats/series as aligned daily series.",
+        "operationId": "series_series_stats_series_json_get",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 400,
+              "exclusiveMinimum": 0,
+              "description": "How many days up to today.",
+              "default": 90,
+              "title": "Days"
+            },
+            "description": "How many days up to today."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivitySeries"
                 }
               }
             }
@@ -4810,6 +5081,220 @@
         "title": "AccountLoansResponse",
         "description": "Response model for /account/loans.json."
       },
+      "ActivitySeries": {
+        "properties": {
+          "dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Dates"
+          },
+          "series": {
+            "additionalProperties": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Series"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dates",
+          "series"
+        ],
+        "title": "ActivitySeries"
+      },
+      "Body_author_photos_save_authors__olid__photos_json_post": {
+        "properties": {
+          "files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "contentMediaType": "application/octet-stream"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Files"
+          },
+          "image_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Id"
+          },
+          "suggestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggestion"
+          },
+          "upload": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upload"
+          },
+          "removed": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Removed"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "wrong",
+                  "better",
+                  "not_front",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "reason_note": {
+            "type": "string",
+            "title": "Reason Note",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "Body_author_photos_save_authors__olid__photos_json_post"
+      },
+      "Body_edition_covers_save_books__olid__covers_json_post": {
+        "properties": {
+          "files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "contentMediaType": "application/octet-stream"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Files"
+          },
+          "image_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Id"
+          },
+          "suggestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggestion"
+          },
+          "upload": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upload"
+          },
+          "removed": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Removed"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "wrong",
+                  "better",
+                  "not_front",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "reason_note": {
+            "type": "string",
+            "title": "Reason Note",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "Body_edition_covers_save_books__olid__covers_json_post"
+      },
       "Body_import_preview_json_post_import_preview_json_post": {
         "properties": {
           "source": {
@@ -4853,6 +5338,96 @@
         },
         "type": "object",
         "title": "Body_import_preview_json_post_import_preview_json_post"
+      },
+      "Body_work_covers_save_works__olid__covers_json_post": {
+        "properties": {
+          "files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "contentMediaType": "application/octet-stream"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Files"
+          },
+          "image_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Id"
+          },
+          "suggestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggestion"
+          },
+          "upload": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upload"
+          },
+          "removed": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Removed"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "wrong",
+                  "better",
+                  "not_front",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "reason_note": {
+            "type": "string",
+            "title": "Reason Note",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "Body_work_covers_save_works__olid__covers_json_post"
       },
       "CheckInRequest": {
         "properties": {
@@ -4947,6 +5522,190 @@
         ],
         "title": "CheckInResponse",
         "description": "Response model for check-in operations."
+      },
+      "CoverAddedBy": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "name"
+        ],
+        "title": "CoverAddedBy"
+      },
+      "CoverItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "upload",
+              "archive_cover",
+              "archive_title",
+              "amazon",
+              "wikidata",
+              "edition"
+            ],
+            "title": "Kind"
+          },
+          "image_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Id"
+          },
+          "suggestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggestion"
+          },
+          "isbn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Isbn"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
+          "thumb": {
+            "type": "string",
+            "title": "Thumb"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview"
+          },
+          "added_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CoverAddedBy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "thumb"
+        ],
+        "title": "CoverItem",
+        "description": "One image in the dialog; `id` is \"img:<cover id>\", or \"suggestion:<name>\" for an image not stored yet."
+      },
+      "CoverManagerState": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "current": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CoverItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "current",
+          "items"
+        ],
+        "title": "CoverManagerState"
       },
       "CreateListBody": {
         "properties": {
@@ -5673,6 +6432,26 @@
         ],
         "title": "ReadingLogResponse",
         "description": "Response model for reading log."
+      },
+      "SaveCoversResponse": {
+        "properties": {
+          "cover_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cover_id"
+        ],
+        "title": "SaveCoversResponse"
       },
       "SearchResponse": {
         "properties": {
