@@ -4760,6 +4760,28 @@
         }
       }
     },
+    "/search/status.json": {
+      "get": {
+        "tags": [
+          "status"
+        ],
+        "summary": "Search Status",
+        "description": "How up to date search is, from the progress the Solr updater saves to memcache after each batch.",
+        "operationId": "search_status_search_status_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/subjects/{key}.json": {
       "get": {
         "summary": "Subject Json",
@@ -6513,6 +6535,89 @@
         ],
         "title": "SearchResponse",
         "description": "The response from a (books) search query."
+      },
+      "SearchStatus": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "behind",
+              "stalled",
+              "unknown"
+            ],
+            "title": "State",
+            "description": "ok: search is under an hour behind; behind: an hour or more; stalled: the Solr updater hasn't saved progress for 10 minutes; unknown: no progress saved yet"
+          },
+          "up_to_date_through": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Up To Date Through",
+            "description": "Every edit made before this time is in search"
+          },
+          "lag_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lag Seconds",
+            "description": "How long ago up_to_date_through was"
+          },
+          "transactions_left": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transactions Left",
+            "description": "Saved edits the Solr updater hasn't indexed yet"
+          },
+          "updater_last_seen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updater Last Seen",
+            "description": "When the Solr updater last saved its progress"
+          },
+          "catch_up_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Catch Up At",
+            "description": "When search should catch up, at the pace its backlog shrank over the last 15 minutes. Only while behind and catching up"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "title": "SearchStatus"
       },
       "ServerStatus": {
         "properties": {
