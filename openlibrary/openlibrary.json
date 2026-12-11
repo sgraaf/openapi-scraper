@@ -4766,7 +4766,7 @@
           "status"
         ],
         "summary": "Search Status",
-        "description": "How up to date search is, from the progress the Solr updater saves to memcache after each batch.",
+        "description": "How up to date search is, from the progress the Solr updater saves after each batch.",
         "operationId": "search_status_search_status_json_get",
         "responses": {
           "200": {
@@ -4775,6 +4775,57 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SearchStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "status"
+        ],
+        "summary": "Save Search Status",
+        "description": "Save the Solr updater's progress, which can't reach Valkey itself.\n\nThis endpoint is a holdover until the Solr updater can write to Valkey directly.\nThe updater sends the ``solr_updater_status_secret`` setting as an\n``Authorization: Bearer`` header. Without that setting the endpoint stays closed.",
+        "operationId": "save_search_status_search_status_json_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolrUpdaterStatus"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -5712,6 +5763,17 @@
               }
             ],
             "title": "Current"
+          },
+          "suggested": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested"
           },
           "items": {
             "items": {
@@ -6672,6 +6734,59 @@
         },
         "type": "object",
         "title": "ServerStatus"
+      },
+      "SolrUpdaterStatus": {
+        "properties": {
+          "transaction": {
+            "type": "integer",
+            "title": "Transaction"
+          },
+          "force_update": {
+            "type": "integer",
+            "title": "Force Update"
+          },
+          "indexed_through": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Indexed Through"
+          },
+          "latest_transaction": {
+            "type": "integer",
+            "title": "Latest Transaction"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "backlog_shrink_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backlog Shrink Rate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "transaction",
+          "force_update",
+          "latest_transaction",
+          "updated_at"
+        ],
+        "title": "SolrUpdaterStatus",
+        "description": "How far the Solr updater has indexed, as saved after each batch."
       },
       "TasksSeries": {
         "properties": {
