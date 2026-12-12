@@ -29113,10 +29113,16 @@ paths:
         - AdminApiKeyAuth: []
     post:
       summary: Update organization text watermarking settings
-      description: Replace the organization's default text watermarking model
-        selection. Available only to organizations enabled for text
-        watermarking. Otherwise, returns HTTP 403 with code
-        text_watermarking_unavailable, even with a valid Admin API key.
+      description: "Replace the organization's default text watermarking model
+        selection. The bare model ID covers every `service_tier` except
+        `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For
+        `auto`, the resolved tier determines the selection. To enable both
+        regular and ultrafast requests where supported, send
+        `{\"enabled_model_ids\": [\"gpt-5.6-sol\", \"gpt-5.6-sol
+        (ultrafast)\"]}`. Use the suffix only in watermarking settings. Keep the
+        bare model ID in generation requests. Available only to organizations
+        enabled for text watermarking. Otherwise, returns HTTP 403 with code
+        text_watermarking_unavailable, even with a valid Admin API key."
       operationId: Updateorganizationtextwatermarkingsettings
       parameters: []
       requestBody:
@@ -29137,10 +29143,14 @@ paths:
   /organization/projects/{project_id}/text_watermarking:
     get:
       summary: Get project text watermarking settings
-      description: Get a project's effective text watermarking model selection.
-        Available only to organizations enabled for text watermarking.
-        Otherwise, returns HTTP 403 with code text_watermarking_unavailable,
-        even with a valid Admin API key.
+      description: Get a project's effective text watermarking model selection. If the
+        project cannot see all selected fine-tuned models, the read fails with
+        HTTP 409 and `error.code` set to
+        `text_watermarking_selection_incomplete`. Restore access to read the
+        full list. The saved selection stays intact. Available only to
+        organizations enabled for text watermarking. Otherwise, returns HTTP 403
+        with code text_watermarking_unavailable, even with a valid Admin API
+        key.
       operationId: Getprojecttextwatermarkingsettings
       parameters:
         - name: project_id
@@ -29160,10 +29170,22 @@ paths:
         - AdminApiKeyAuth: []
     post:
       summary: Update project text watermarking settings
-      description: Replace a project's text watermarking selection or restore the
-        organization default. Available only to organizations enabled for text
+      description: "Replace a project's text watermarking selection or restore the
+        organization default. The bare model ID covers every `service_tier`
+        except `ultrafast`, including `default`, `flex`, `fast`, and `priority`.
+        For `auto`, the resolved tier determines the selection. To enable both
+        regular and ultrafast requests where supported, send
+        `{\"enabled_model_ids\": [\"gpt-5.6-sol\", \"gpt-5.6-sol
+        (ultrafast)\"]}`. Use the suffix only in watermarking settings. Keep the
+        bare model ID in generation requests. An empty object reads the current
+        settings without changing them. If the project cannot see all selected
+        fine-tuned models, the read fails with HTTP 409 and `error.code` set to
+        `text_watermarking_selection_incomplete`. Restore access to read the
+        full list. The saved selection stays intact. A concurrent write can also
+        return HTTP 409 with a null error code. In that case, read the latest
+        settings and retry. Available only to organizations enabled for text
         watermarking. Otherwise, returns HTTP 403 with code
-        text_watermarking_unavailable, even with a valid Admin API key.
+        text_watermarking_unavailable, even with a valid Admin API key."
       operationId: Updateprojecttextwatermarkingsettings
       parameters:
         - name: project_id
@@ -86832,11 +86854,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - image_generation_call
+          const: image_generation_call
           description: The type of the image generation call. Always
             `image_generation_call`.
-          x-stainless-const: true
         id:
           type: string
           description: The unique ID of the image generation call.
@@ -92607,6 +92627,12 @@ components:
           maxLength: 64
           minLength: 1
           description: The client video ID, 1 to 64 UTF-8 bytes.
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/PromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through this reference, before
+                any reads.
+            - type: "null"
       additionalProperties: false
       type: object
       required:
@@ -92631,6 +92657,12 @@ components:
           pattern: ^file[a-zA-Z0-9_-]*$
           description: The ID of the uploaded video file, 1 to 64 UTF-8 bytes.
           example: file-123
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/PromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through this reference, before
+                any reads.
+            - type: "null"
       additionalProperties: false
       type: object
       required:
@@ -93050,6 +93082,12 @@ components:
           anyOf:
             - $ref: "#/components/schemas/_VideoAudioParam"
             - type: "null"
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/PromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through all frames and audio in
+                this read.
+            - type: "null"
       type: object
       required: []
       description: Timestamped frames and audio for a requested video interval.
@@ -93443,6 +93481,8 @@ components:
           type: array
         audio:
           $ref: "#/components/schemas/VideoAudio"
+        prompt_cache_breakpoint:
+          $ref: "#/components/schemas/PromptCacheBreakpointConfig"
       type: object
       required: []
       description: Timestamped frames and audio for a requested video interval.
@@ -93974,6 +94014,8 @@ components:
         file_id:
           type: string
           description: The uploaded file ID returned for server execution.
+        prompt_cache_breakpoint:
+          $ref: "#/components/schemas/PromptCacheBreakpointConfig"
       type: object
       required:
         - type
@@ -119063,11 +119105,9 @@ components:
             - type: "null"
         type:
           type: string
-          enum:
-            - image_generation_call
+          const: image_generation_call
           description: The type of the image generation call. Always
             `image_generation_call`.
-          x-stainless-const: true
         id:
           type: string
           description: The unique ID of the image generation call.
@@ -121839,6 +121879,12 @@ components:
           anyOf:
             - $ref: "#/components/schemas/Beta_VideoAudioParam"
             - type: "null"
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/BetaPromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through all frames and audio in
+                this read.
+            - type: "null"
       type: object
       required: []
       description: Timestamped frames and audio for a requested video interval.
@@ -122268,6 +122314,12 @@ components:
           pattern: ^file[a-zA-Z0-9_-]*$
           description: The ID of the uploaded video file, 1 to 64 UTF-8 bytes.
           example: file-123
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/BetaPromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through this reference, before
+                any reads.
+            - type: "null"
       additionalProperties: false
       type: object
       required:
@@ -122290,6 +122342,12 @@ components:
           maxLength: 64
           minLength: 1
           description: The client video ID, 1 to 64 UTF-8 bytes.
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/BetaPromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through this reference, before
+                any reads.
+            - type: "null"
       additionalProperties: false
       type: object
       required:
@@ -123159,6 +123217,8 @@ components:
           type: array
         audio:
           $ref: "#/components/schemas/BetaVideoAudio"
+        prompt_cache_breakpoint:
+          $ref: "#/components/schemas/BetaPromptCacheBreakpointConfig"
       type: object
       required: []
       description: Timestamped frames and audio for a requested video interval.
@@ -124615,6 +124675,8 @@ components:
         file_id:
           type: string
           description: The uploaded file ID returned for server execution.
+        prompt_cache_breakpoint:
+          $ref: "#/components/schemas/BetaPromptCacheBreakpointConfig"
       type: object
       required:
         - type
