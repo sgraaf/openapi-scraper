@@ -2392,11 +2392,9 @@ paths:
       tags:
         - Chat
       summary: List Chat Completions
-      description: >
-        List stored Chat Completions. Only Chat Completions that have been
-        stored
-
-        with the `store` parameter set to `true` will be returned.
+      description: |
+        List chat completions stored with `store: true` or by default through
+        your project's [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
       parameters:
         - name: model
           in: query
@@ -3530,11 +3528,9 @@ paths:
       tags:
         - Chat
       summary: Get chat completion
-      description: >
-        Get a stored chat completion. Only Chat Completions that have been
-        created
-
-        with the `store` parameter set to `true` will be returned.
+      description: |
+        Get a chat completion stored with `store: true` or by default through
+        your project's [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
       parameters:
         - in: path
           name: completion_id
@@ -3629,12 +3625,10 @@ paths:
         - Chat
       summary: Update chat completion
       description: >
-        Modify a stored chat completion. Only Chat Completions that have been
+        Update the `metadata` field of a stored chat completion. This is the
+        only
 
-        created with the `store` parameter set to `true` can be modified.
-        Currently,
-
-        the only supported modification is to update the `metadata` field.
+        field you can modify.
       parameters:
         - in: path
           name: completion_id
@@ -3751,8 +3745,7 @@ paths:
         - Chat
       summary: Delete chat completion
       description: |
-        Delete a stored chat completion. Only Chat Completions that have been
-        created with the `store` parameter set to `true` can be deleted.
+        Delete a stored chat completion.
       parameters:
         - in: path
           name: completion_id
@@ -3817,9 +3810,7 @@ paths:
         - Chat
       summary: Get chat messages
       description: |
-        Get the messages in a stored chat completion. Only Chat Completions that
-        have been created with the `store` parameter set to `true` will be
-        returned.
+        Get the messages in a stored chat completion.
       parameters:
         - in: path
           name: completion_id
@@ -30991,6 +30982,78 @@ paths:
             }
       security:
         - AdminApiKeyAuth: []
+  /organization/api_key_expiry_policy:
+    get:
+      summary: Retrieve organization API key expiry policy
+      description: Retrieve the organization's API key expiry policy. A null maximum
+        means the organization does not require expiration. Individual projects
+        can set a stricter limit.
+      operationId: GetOrganizationApiKeyExpiryPolicy
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationApiKeyExpiryPolicyResource"
+      x-oaiMeta:
+        group: administration
+        examples:
+          request:
+            curl: >
+              curl https://api.openai.com/v1/organization/api_key_expiry_policy
+              \
+                -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+          response: |
+            {
+              "object": "organization.api_key_expiry_policy",
+              "max_expiry_seconds": 604800
+            }
+      security:
+        - AdminApiKeyAuth: []
+  /organization/projects/{project_id}/api_key_expiry_policy:
+    get:
+      summary: Retrieve project API key expiry policy
+      description: Retrieve the project's saved API key expiry limit and the effective
+        limit. The shorter limit applies. If only one limit is set, it applies.
+        When the limits are equal, `effective_max_expiry_seconds.source` is
+        `project`. If `effective_max_expiry_seconds` is null, expiration is
+        optional.
+      operationId: GetProjectApiKeyExpiryPolicy
+      parameters:
+        - name: project_id
+          in: path
+          description: The ID of the project
+          required: true
+          schema:
+            description: The ID of the project
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectApiKeyExpiryPolicyResource"
+      x-oaiMeta:
+        group: administration
+        examples:
+          request:
+            curl: |
+              curl https://api.openai.com/v1/organization/projects/proj_abc/api_key_expiry_policy \
+                -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+          response: |
+            {
+              "object": "project.api_key_expiry_policy",
+              "max_expiry_seconds": 864000,
+              "effective_max_expiry_seconds": {
+                "value": 604800,
+                "source": "organization"
+              }
+            }
+      security:
+        - AdminApiKeyAuth: []
   /organization/projects/{project_id}/service_tier_settings:
     get:
       summary: Retrieve project service tier settings
@@ -38582,6 +38645,14 @@ paths:
             minLength: 0
             maxLength: 1048576
           description: Return resources after this resource ID in the selected order.
+        - name: fleet_id
+          in: query
+          required: false
+          schema:
+            type: string
+            minLength: 0
+            maxLength: 1048576
+          description: Filter by authenticated fleet membership, including finalizers.
         - name: agent_id
           in: query
           required: false
@@ -40853,6 +40924,208 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse-2"
+  /organization/webhook_endpoints:
+    get:
+      summary: List Organization Webhook Endpoints
+      description: Returns webhook endpoints for the authenticated organization in
+        creation order.
+      operationId: ListOrganizationWebhookEndpoints
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of webhook endpoints to return. Defaults to 20.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: after
+          in: query
+          description: ID of the last webhook endpoint from the previous page.
+          required: false
+          schema:
+            anyOf:
+              - example: whe_123
+                type: string
+              - type: "null"
+        - name: order
+          in: query
+          description: Creation order, with ID as the tie-breaker.
+          required: false
+          schema:
+            $ref: "#/components/schemas/CreationOrder"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationWebhookEndpointListResource"
+      security:
+        - AdminApiKeyAuth: []
+    post:
+      summary: Create Organization Webhook Endpoint
+      description: Creates a webhook endpoint and returns its signing secret once. If
+        a retry reports that the URL already exists after a lost response, list
+        the endpoints and rotate the matching endpoint's secret.
+      operationId: CreateOrganizationWebhookEndpoint
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrganizationCreateEndpointBody"
+        required: true
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationWebhookEndpointWithSecretResource"
+      security:
+        - AdminApiKeyAuth: []
+  /organization/webhook_endpoints/{webhook_endpoint_id}:
+    get:
+      summary: Retrieve Organization Webhook Endpoint
+      description: Retrieves a webhook endpoint for the authenticated organization.
+      operationId: RetrieveOrganizationWebhookEndpoint
+      parameters:
+        - name: webhook_endpoint_id
+          in: path
+          description: The ID of the webhook endpoint.
+          required: true
+          schema:
+            example: whe_123
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationWebhookEndpointBody"
+      security:
+        - AdminApiKeyAuth: []
+    post:
+      summary: Update Organization Webhook Endpoint
+      description: Updates a webhook endpoint for the authenticated organization.
+      operationId: UpdateOrganizationWebhookEndpoint
+      parameters:
+        - name: webhook_endpoint_id
+          in: path
+          description: The ID of the webhook endpoint.
+          required: true
+          schema:
+            example: whe_123
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrganizationUpdateEndpointBody"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationWebhookEndpointBody"
+      security:
+        - AdminApiKeyAuth: []
+    delete:
+      summary: Delete Organization Webhook Endpoint
+      description: Deletes a webhook endpoint for the authenticated organization.
+      operationId: DeleteOrganizationWebhookEndpoint
+      parameters:
+        - name: webhook_endpoint_id
+          in: path
+          description: The ID of the webhook endpoint.
+          required: true
+          schema:
+            example: whe_123
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationDeletedWebhookEndpointResource"
+      security:
+        - AdminApiKeyAuth: []
+  /organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret:
+    post:
+      summary: Rotate Organization Webhook Endpoint Signing Secret
+      description: Rotates the signing secret for a webhook endpoint in the
+        authenticated organization.
+      operationId: RotateOrganizationWebhookEndpointSigningSecret
+      parameters:
+        - name: webhook_endpoint_id
+          in: path
+          description: The ID of the webhook endpoint.
+          required: true
+          schema:
+            example: whe_123
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrganizationRotateSecretBody"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationWebhookEndpointWithSecretResource"
+      security:
+        - AdminApiKeyAuth: []
+  /organization/webhook_endpoints/{webhook_endpoint_id}/test:
+    post:
+      summary: Test Organization Webhook Endpoint
+      description: Sends a sample event to a webhook endpoint for the authenticated
+        organization.
+      operationId: TestOrganizationWebhookEndpoint
+      parameters:
+        - name: webhook_endpoint_id
+          in: path
+          description: The ID of the webhook endpoint.
+          required: true
+          schema:
+            example: whe_123
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrganizationTestEndpointBody"
+        required: true
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationWebhookEndpointTestResultResource"
+      security:
+        - AdminApiKeyAuth: []
+  /organization/webhook_event_types:
+    get:
+      summary: List Organization Webhook Event Types
+      description: Returns webhook event types visible to the authenticated organization.
+      operationId: ListOrganizationWebhookEventTypes
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationWebhookEventTypeListResource"
+      security:
+        - AdminApiKeyAuth: []
   /webhook_endpoints:
     get:
       summary: List Webhook Endpoints
@@ -48851,11 +49124,17 @@ components:
               type:
                 - boolean
                 - "null"
-              default: false
               description: |
-                Whether or not to store the output of this chat completion request for
-                use in our [model distillation](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model) or
-                [evals](https://developers.openai.com/api/docs/guides/evals) products.
+                Whether to store this chat completion for later retrieval,
+                [model distillation](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model),
+                or [evals](https://developers.openai.com/api/docs/guides/evals).
+
+                If you omit `store`, the API uses your project's
+                [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
+                New organizations start with **Enabled per call**, so omitting `store`
+                has the same effect as setting it to `false`. If logging is enabled by
+                default for your project, omitting `store` has the same effect as setting
+                it to `true`. Set `store` to `false` to opt out for this request.
 
                 Supports text and image inputs. Note: image inputs over 8MB will be dropped.
             moderation:
@@ -60860,6 +61139,7 @@ components:
             - gpt-rosalind-research
             - gpt-6-rosalind
             - gpt-6.2-astra-law
+            - gpt-6.3-astra-law
             - gpt-6-astra-healthcare
             - gpt-6.1-sol-healthcare
             - gpt-6.2-astra-healthcare
@@ -96051,6 +96331,75 @@ components:
         - object
         - deleted
       description: Confirmation payload returned after deleting a project hard spend limit.
+    OrganizationApiKeyExpiryPolicyResource:
+      properties:
+        object:
+          type: string
+          enum:
+            - organization.api_key_expiry_policy
+          default: organization.api_key_expiry_policy
+          x-stainless-const: true
+        max_expiry_seconds:
+          anyOf:
+            - type: integer
+              minimum: 1
+              description: When you create a key or update its expiration, the key must expire
+                within this many seconds. If null, this policy does not require
+                expiration. Changing the limit does not change existing
+                expiration dates.
+            - type: "null"
+      type: object
+      required:
+        - object
+        - max_expiry_seconds
+    ApiKeyExpiryPolicySource:
+      type: string
+      enum:
+        - organization
+        - project
+    EffectiveApiKeyExpiryLimit:
+      properties:
+        value:
+          type: integer
+          minimum: 1
+          description: A key must expire within this many seconds of creation or its
+            latest expiration update. Changing the limit leaves existing
+            expiration dates unchanged.
+        source:
+          $ref: "#/components/schemas/ApiKeyExpiryPolicySource"
+          description: The scope that sets the effective limit. If the limits are equal,
+            the source is `project`.
+      type: object
+      required:
+        - value
+        - source
+    ProjectApiKeyExpiryPolicyResource:
+      properties:
+        object:
+          type: string
+          enum:
+            - project.api_key_expiry_policy
+          default: project.api_key_expiry_policy
+          x-stainless-const: true
+        max_expiry_seconds:
+          anyOf:
+            - type: integer
+              minimum: 1
+              description: The project's saved limit in seconds, even if the organization sets
+                a shorter limit. This value is null if the project has no limit
+                or expiry policies are disabled.
+            - type: "null"
+        effective_max_expiry_seconds:
+          anyOf:
+            - $ref: "#/components/schemas/EffectiveApiKeyExpiryLimit"
+              description: The shortest configured limit and its source. Null when expiration
+                is optional.
+            - type: "null"
+      type: object
+      required:
+        - object
+        - max_expiry_seconds
+        - effective_max_expiry_seconds
     ProjectDefaultServiceTier:
       type: string
       enum:
@@ -100190,7 +100539,9 @@ components:
         - high
         - xhigh
         - max
-      description: The amount of reasoning effort used by an agent.
+        - persistent
+      description: The amount of reasoning effort used by an agent. `persistent`
+        indicates persistent reasoning in a V2 session.
     ReasoningSummaryResource:
       type: string
       enum:
@@ -101597,7 +101948,10 @@ components:
         - high
         - xhigh
         - max
-      description: The amount of reasoning effort the model should use.
+        - persistent
+      description: The amount of reasoning effort the model should use. Use
+        `persistent` on supported models in V2 sessions to keep working without
+        a fixed reasoning budget. This mode does not set a deadline.
     ReasoningSummaryParam:
       type: string
       enum:
@@ -103794,6 +104148,44 @@ components:
         - id
         - deleted
       additionalProperties: false
+    OutcomeInputResource:
+      oneOf:
+        - type: string
+          minLength: 0
+        - type: array
+          items:
+            $ref: "#/components/schemas/InputContentResource"
+          minItems: 0
+          maxItems: 2000
+      description: The evaluation criteria, optionally accompanied by reference images.
+    SessionOutcomeResource:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 0
+        model:
+          type: string
+          minLength: 0
+        input:
+          $ref: "#/components/schemas/OutcomeInputResource"
+        max_iterations:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 4294967295
+        remaining_iterations:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 4294967295
+      required:
+        - id
+        - model
+        - input
+        - max_iterations
+        - remaining_iterations
+      additionalProperties: false
     CyberAccessProgramResource:
       type: string
       enum:
@@ -104438,6 +104830,11 @@ components:
     SessionResource:
       type: object
       properties:
+        outcome:
+          anyOf:
+            - $ref: "#/components/schemas/SessionOutcomeResource"
+            - type: "null"
+          description: The outcome configured by input events, if any.
         access_programs:
           $ref: "#/components/schemas/AccessProgramsResource"
           description: Access programs explicitly selected for this session. Omitted when
@@ -104450,8 +104847,7 @@ components:
             configured.
         review:
           $ref: "#/components/schemas/SessionReviewResource"
-          description: Review applied to eligible actions in this session. Omitted when
-            review is none and automatic review is not enabled. Omission means
+          description: Review applied to eligible actions in this session. Omission means
             none.
         spend_control:
           $ref: "#/components/schemas/SessionBudgetControlResource"
@@ -107716,6 +108112,389 @@ components:
         - has_more
       additionalProperties: false
       description: A page of Agents API resources, with IDs for retrieving additional pages.
+    OutcomeInput:
+      oneOf:
+        - type: string
+          minLength: 0
+          maxLength: 1048576
+        - type: array
+          items:
+            $ref: "#/components/schemas/InputContentParam"
+          minItems: 0
+          maxItems: 16384
+      description: The evaluation criteria, optionally accompanied by reference images.
+    OutcomeParams:
+      type: object
+      properties:
+        model:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+        input:
+          $ref: "#/components/schemas/OutcomeInput"
+        max_iterations:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 4294967295
+          description: Maximum number of evaluations, from 1 to 10.
+      required:
+        - model
+        - input
+        - max_iterations
+      additionalProperties: false
+      description: An outcome is evaluated after successful root turns until its
+        iteration limit is reached.
+    SessionInputParamAgentSessionInputSetOutcome:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.set_outcome
+          default: agent.session.input.set_outcome
+          description: The type of the object. Always `agent.session.input.set_outcome`.
+        outcome:
+          $ref: "#/components/schemas/OutcomeParams"
+      required:
+        - type
+        - outcome
+      additionalProperties: false
+      description: Install an outcome for the current and subsequent turns, replacing
+        any previous outcome.
+    SessionInputParamAgentSessionInputClearOutcome:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.clear_outcome
+          default: agent.session.input.clear_outcome
+          description: The type of the object. Always `agent.session.input.clear_outcome`.
+      required:
+        - type
+      additionalProperties: false
+      description: Stop pending evaluations and leave the writer running.
+    McpApprovalDecisionParam:
+      type: string
+      enum:
+        - approve
+        - deny
+        - cancel
+    McpApprovalResponseParamMcpToolCall:
+      type: object
+      properties:
+        type:
+          type: string
+          const: mcp_tool_call
+          default: mcp_tool_call
+          description: The type of the object. Always `mcp_tool_call`.
+        decision:
+          $ref: "#/components/schemas/McpApprovalDecisionParam"
+          description: Cancel dismisses this request without cancelling the session or turn.
+      required:
+        - type
+        - decision
+      additionalProperties: false
+    McpApprovalResponseParam:
+      oneOf:
+        - $ref: "#/components/schemas/McpApprovalResponseParamMcpToolCall"
+      discriminator:
+        propertyName: type
+        mapping:
+          mcp_tool_call: "#/components/schemas/McpApprovalResponseParamMcpToolCall"
+      x-oai-discriminator-values:
+        - mcp_tool_call
+      description: The user's decision for a pending MCP tool call.
+    SessionInputParamAgentSessionInputMcpApprovalRequestResult:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.mcp_approval_request_result
+          default: agent.session.input.mcp_approval_request_result
+          description: The type of the object. Always
+            `agent.session.input.mcp_approval_request_result`.
+        request_id:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+          description: The opaque approval ID from the required action.
+        response:
+          $ref: "#/components/schemas/McpApprovalResponseParam"
+      required:
+        - type
+        - request_id
+        - response
+      additionalProperties: false
+      description: Responds to a pending MCP tool-call approval request.
+    BrowserAuthenticationFieldValueParam:
+      type: object
+      properties:
+        field_id:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+          description: The field ID from the required action.
+        value:
+          type: string
+          minLength: 0
+          maxLength: 16384
+          description: The value to enter into the registered control.
+      required:
+        - field_id
+        - value
+      additionalProperties: false
+      description: One user-entered value, including non-password fields such as an
+        email address.
+    ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam:
+      type: object
+      properties:
+        type:
+          type: string
+          const: browser_authentication
+          default: browser_authentication
+        action:
+          type: string
+          const: submit
+          default: submit
+        fields:
+          type: array
+          items:
+            $ref: "#/components/schemas/BrowserAuthenticationFieldValueParam"
+          minItems: 0
+          maxItems: 6
+          description: Values for up to six active fields in the required action. The
+            submitted field-value mapping and selected option must fit within
+            120 KiB of JSON.
+        selected_option:
+          type:
+            - string
+            - "null"
+          minLength: 0
+          maxLength: 1048576
+          description: The chosen method. Required when the required action contains
+            options.
+      required:
+        - type
+        - action
+        - fields
+      additionalProperties: false
+    ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam:
+      type: object
+      properties:
+        type:
+          type: string
+          const: browser_authentication
+          default: browser_authentication
+        action:
+          type: string
+          const: cancel
+          default: cancel
+      required:
+        - type
+        - action
+      additionalProperties: false
+    ComputerUseApprovalResponseParamBrowserAuthentication:
+      oneOf:
+        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
+            onSubmitParam"
+        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
+            onCancelParam"
+      discriminator:
+        propertyName: action
+        mapping:
+          submit: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentica\
+            tionSubmitParam"
+          cancel: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentica\
+            tionCancelParam"
+      x-oai-discriminator-values:
+        - submit
+        - cancel
+      properties:
+        type:
+          type: string
+          enum:
+            - browser_authentication
+      required:
+        - type
+    BrowserOriginAccessDecisionParam:
+      type: string
+      enum:
+        - approve
+        - deny
+        - cancel
+      x-enumDescriptions:
+        - Allow the browser to access this origin.
+        - Deny access to this origin.
+        - Dismiss this request without approving access.
+      description: The user's decision for a browser origin access request.
+    ComputerUseApprovalResponseParamBrowserOriginAccessParam:
+      type: object
+      properties:
+        type:
+          type: string
+          const: browser_origin_access
+          default: browser_origin_access
+        decision:
+          $ref: "#/components/schemas/BrowserOriginAccessDecisionParam"
+          description: Whether to allow, deny, or cancel the requested origin access.
+      required:
+        - type
+        - decision
+      additionalProperties: false
+    ComputerUseApprovalResponseParam:
+      oneOf:
+        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
+            on"
+        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserOriginAccess\
+            Param"
+      discriminator:
+        propertyName: type
+        mapping:
+          browser_authentication: "#/components/schemas/ComputerUseApprovalResponseParamB\
+            rowserAuthentication"
+          browser_origin_access: "#/components/schemas/ComputerUseApprovalResponseParamBr\
+            owserOriginAccessParam"
+      x-oai-discriminator-values:
+        - browser_authentication
+        - browser_origin_access
+    SessionInputParamAgentSessionInputComputerUseApprovalRequestResult:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.computer_use_approval_request_result
+          default: agent.session.input.computer_use_approval_request_result
+          description: The type of the object. Always
+            `agent.session.input.computer_use_approval_request_result`.
+        request_id:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+          description: The registered request ID from the required action.
+        response:
+          $ref: "#/components/schemas/ComputerUseApprovalResponseParam"
+          description: The response for this request type.
+      required:
+        - type
+        - request_id
+        - response
+      additionalProperties: false
+      description: Responds to a pending Computer Use approval request.
+    SessionInputParamAgentSessionInputMessage:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.message
+          default: agent.session.input.message
+          description: The type of the object. Always `agent.session.input.message`.
+        input:
+          type: array
+          items:
+            $ref: "#/components/schemas/InputMessageParam"
+          minItems: 0
+          maxItems: 16384
+          description: The user messages to add to the session.
+      required:
+        - type
+        - input
+      additionalProperties: false
+      description: Adds one or more user messages and starts a turn.
+    SessionInputParamAgentSessionInputCancel:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.cancel
+          default: agent.session.input.cancel
+          description: The type of the object. Always `agent.session.input.cancel`.
+      required:
+        - type
+      additionalProperties: false
+      description: Cancels the session's active turn.
+    FunctionCallOutputParam:
+      oneOf:
+        - type: string
+          minLength: 0
+          maxLength: 1048576
+        - type: array
+          items:
+            $ref: "#/components/schemas/InputContentParam"
+          minItems: 0
+          maxItems: 16384
+      description: A function result represented as text or supported model-input content.
+    SessionInputParamAgentSessionInputToolResult:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.tool_result
+          default: agent.session.input.tool_result
+          description: The type of the object. Always `agent.session.input.tool_result`.
+        turn_id:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+          description: The ID of the turn that requested the function call.
+        call_id:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+          description: The ID of the function call.
+        success:
+          type: boolean
+          description: Whether the function call succeeded.
+        output:
+          anyOf:
+            - $ref: "#/components/schemas/FunctionCallOutputParam"
+            - type: "null"
+          description: The function result when the call succeeded.
+        error:
+          type:
+            - string
+            - "null"
+          minLength: 0
+          maxLength: 1048576
+          description: The error message when the call failed.
+      required:
+        - type
+        - turn_id
+        - call_id
+        - success
+      additionalProperties: false
+      description: Submits the result of a function call.
+    SessionInputParam:
+      oneOf:
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputSetOutcome"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputClearOutcome"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputMcpApprovalReques\
+            tResult"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputComputerUseApprov\
+            alRequestResult"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputMessage"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputCancel"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
+      discriminator:
+        propertyName: type
+        mapping:
+          agent.session.input.set_outcome: "#/components/schemas/SessionInputParamAgentSessionInputSetOutcome"
+          agent.session.input.clear_outcome: "#/components/schemas/SessionInputParamAgentSessionInputClearOutcome"
+          agent.session.input.mcp_approval_request_result: "#/components/schemas/SessionI\
+            nputParamAgentSessionInputMcpApprovalRequestResult"
+          agent.session.input.computer_use_approval_request_result: "#/components/schemas\
+            /SessionInputParamAgentSessionInputComputerUseApprovalRequestResult"
+          agent.session.input.message: "#/components/schemas/SessionInputParamAgentSessionInputMessage"
+          agent.session.input.cancel: "#/components/schemas/SessionInputParamAgentSessionInputCancel"
+          agent.session.input.tool_result: "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
+      x-oai-discriminator-values:
+        - agent.session.input.set_outcome
+        - agent.session.input.clear_outcome
+        - agent.session.input.mcp_approval_request_result
+        - agent.session.input.computer_use_approval_request_result
+        - agent.session.input.message
+        - agent.session.input.cancel
+        - agent.session.input.tool_result
+      description: Input submitted to an existing session.
     SessionExpirationParam:
       type: object
       properties:
@@ -108048,6 +108827,17 @@ components:
           $ref: "#/components/schemas/EnvironmentParam"
           description: An inline execution environment or a reference to an environment
             template.
+        events:
+          type:
+            - array
+            - "null"
+          items:
+            $ref: "#/components/schemas/SessionInputParam"
+          minItems: 0
+          maxItems: 16384
+          description: Initial events may contain a set_outcome command, a message, or
+            both in that order. Supply a message in either input or events,
+            never both.
         expires_after:
           anyOf:
             - $ref: "#/components/schemas/SessionExpirationParam"
@@ -108132,6 +108922,303 @@ components:
         - environment
       additionalProperties: false
       description: Parameters for creating a Managed Agents session.
+    SessionEventAgentSessionOutcomeSet:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.set
+          default: agent.session.outcome.set
+          description: The type of the object. Always `agent.session.outcome.set`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        outcome_id:
+          type: string
+          minLength: 0
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - outcome_id
+      additionalProperties: false
+      description: The outcome is available for evaluation lookups, even before the
+        first turn.
+    SessionEventAgentSessionOutcomeCleared:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.cleared
+          default: agent.session.outcome.cleared
+          description: The type of the object. Always `agent.session.outcome.cleared`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        outcome_id:
+          type: string
+          minLength: 0
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - outcome_id
+      additionalProperties: false
+      description: The outcome removed by a clear_outcome command.
+    EvaluationStatusResource:
+      type: string
+      enum:
+        - queued
+        - in_progress
+        - completed
+        - interrupted
+        - failed
+    VerdictResource:
+      type: string
+      enum:
+        - pass
+        - needs_revision
+    EvaluationErrorResource:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 0
+        message:
+          type: string
+          minLength: 0
+      required:
+        - code
+        - message
+      additionalProperties: false
+    OutcomeEvaluationResource:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        outcome_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        iteration:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 4294967295
+        status:
+          $ref: "#/components/schemas/EvaluationStatusResource"
+        usage:
+          anyOf:
+            - $ref: "#/components/schemas/TokenUsageResource"
+            - type: "null"
+          description: Tokens used by this evaluation alone, or null when unavailable.
+        verdict:
+          anyOf:
+            - $ref: "#/components/schemas/VerdictResource"
+            - type: "null"
+        feedback:
+          type:
+            - string
+            - "null"
+          minLength: 0
+        error:
+          anyOf:
+            - $ref: "#/components/schemas/EvaluationErrorResource"
+            - type: "null"
+      required:
+        - id
+        - session_id
+        - outcome_id
+        - turn_id
+        - iteration
+        - status
+        - usage
+        - verdict
+        - feedback
+        - error
+      additionalProperties: false
+    SessionEventAgentSessionOutcomeEvaluationStarted:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.evaluation.started
+          default: agent.session.outcome.evaluation.started
+          description: The type of the object. Always
+            `agent.session.outcome.evaluation.started`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        evaluation:
+          $ref: "#/components/schemas/OutcomeEvaluationResource"
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - turn_id
+        - evaluation
+      additionalProperties: false
+    SessionEventAgentSessionOutcomeEvaluationHeartbeat:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.evaluation.heartbeat
+          default: agent.session.outcome.evaluation.heartbeat
+          description: The type of the object. Always
+            `agent.session.outcome.evaluation.heartbeat`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        evaluation:
+          $ref: "#/components/schemas/OutcomeEvaluationResource"
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - turn_id
+        - evaluation
+      additionalProperties: false
+    SessionEventAgentSessionOutcomeEvaluationCompleted:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.evaluation.completed
+          default: agent.session.outcome.evaluation.completed
+          description: The type of the object. Always
+            `agent.session.outcome.evaluation.completed`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        evaluation:
+          $ref: "#/components/schemas/OutcomeEvaluationResource"
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - turn_id
+        - evaluation
+      additionalProperties: false
+    SessionEventAgentSessionOutcomeEvaluationFailed:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.evaluation.failed
+          default: agent.session.outcome.evaluation.failed
+          description: The type of the object. Always
+            `agent.session.outcome.evaluation.failed`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        evaluation:
+          $ref: "#/components/schemas/OutcomeEvaluationResource"
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - turn_id
+        - evaluation
+      additionalProperties: false
+    SessionEventAgentSessionOutcomeEvaluationInterrupted:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.evaluation.interrupted
+          default: agent.session.outcome.evaluation.interrupted
+          description: The type of the object. Always
+            `agent.session.outcome.evaluation.interrupted`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        evaluation:
+          $ref: "#/components/schemas/OutcomeEvaluationResource"
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - turn_id
+        - evaluation
+      additionalProperties: false
     SessionEventAgentSessionTurnReasoningSummaryTextDelta:
       type: object
       properties:
@@ -108388,6 +109475,67 @@ components:
             code: null
             message: The session failed due to an internal server error.
             param: null
+    SessionBudgetPercentageSpendControlResource:
+      type: object
+      properties:
+        currency:
+          type: string
+          const: usd
+          default: usd
+          description: The currency of the limit, always USD.
+        limit:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 4503599627370495
+          description: The positive limit in USD cents at the time of this event.
+      required:
+        - currency
+        - limit
+      additionalProperties: false
+      description: The spending limit captured when a percentage threshold was crossed.
+    SessionEventAgentSessionBudgetConsumedPercentage:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.budget_consumed_percentage
+          default: agent.session.budget_consumed_percentage
+          description: The type of the object. Always
+            `agent.session.budget_consumed_percentage`.
+        event_id:
+          type: string
+          minLength: 0
+          description: The unique event ID. Retries of this crossing retain the same ID.
+        session_id:
+          type: string
+          minLength: 0
+          description: The session whose spending crossed the threshold.
+        threshold_percentage:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 100
+          description: The highest newly crossed integer percentage. Additional values may
+            be enabled.
+        spend_control:
+          $ref: "#/components/schemas/SessionBudgetPercentageSpendControlResource"
+          description: The limit used for this crossing, unaffected by later budget edits.
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - threshold_percentage
+        - spend_control
+      additionalProperties: false
+      description: Emitted when recorded spend crosses an OpenAI-defined percentage of
+        the session limit. A jump across several thresholds emits only the
+        highest newly crossed threshold.
     SessionEnvironmentStatusResource:
       type: string
       enum:
@@ -109762,7 +110910,16 @@ components:
       description: Emitted when a reasoning summary content part is added.
     SessionEvent:
       oneOf:
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeSet"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeCleared"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationStarted"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationHeartbeat"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationCompleted"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationFailed"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationInterrupte\
+            d"
         - $ref: "#/components/schemas/SessionEventError"
+        - $ref: "#/components/schemas/SessionEventAgentSessionBudgetConsumedPercentage"
         - $ref: "#/components/schemas/SessionEventAgentSessionEnvironmentReady"
         - $ref: "#/components/schemas/SessionEventAgentSessionEnvironmentSuspended"
         - $ref: "#/components/schemas/SessionEventAgentSessionEnvironmentExpired"
@@ -109804,6 +110961,18 @@ components:
       discriminator:
         propertyName: type
         mapping:
+          agent.session.outcome.set: "#/components/schemas/SessionEventAgentSessionOutcomeSet"
+          agent.session.outcome.cleared: "#/components/schemas/SessionEventAgentSessionOutcomeCleared"
+          agent.session.outcome.evaluation.started: "#/components/schemas/SessionEventAge\
+            ntSessionOutcomeEvaluationStarted"
+          agent.session.outcome.evaluation.heartbeat: "#/components/schemas/SessionEventA\
+            gentSessionOutcomeEvaluationHeartbeat"
+          agent.session.outcome.evaluation.completed: "#/components/schemas/SessionEventA\
+            gentSessionOutcomeEvaluationCompleted"
+          agent.session.outcome.evaluation.failed: "#/components/schemas/SessionEventAgen\
+            tSessionOutcomeEvaluationFailed"
+          agent.session.outcome.evaluation.interrupted: "#/components/schemas/SessionEven\
+            tAgentSessionOutcomeEvaluationInterrupted"
           agent.session.turn.reasoning_summary_text.delta: "#/components/schemas/SessionE\
             ventAgentSessionTurnReasoningSummaryTextDelta"
           agent.session.turn.reasoning_summary_part.done: "#/components/schemas/SessionEv\
@@ -109811,6 +110980,8 @@ components:
           agent.session.turn.reasoning_summary_text.done: "#/components/schemas/SessionEv\
             entAgentSessionTurnReasoningSummaryTextDone"
           error: "#/components/schemas/SessionEventError"
+          agent.session.budget_consumed_percentage: "#/components/schemas/SessionEventAge\
+            ntSessionBudgetConsumedPercentage"
           agent.session.environment.ready: "#/components/schemas/SessionEventAgentSessionEnvironmentReady"
           agent.session.environment.suspended: "#/components/schemas/SessionEventAgentSessionEnvironmentSuspended"
           agent.session.environment.expired: "#/components/schemas/SessionEventAgentSessionEnvironmentExpired"
@@ -109846,7 +111017,15 @@ components:
           agent.session.turn.reasoning_summary_part.added: "#/components/schemas/SessionE\
             ventAgentSessionTurnReasoningSummaryPartAdded"
       x-oai-discriminator-values:
+        - agent.session.outcome.set
+        - agent.session.outcome.cleared
+        - agent.session.outcome.evaluation.started
+        - agent.session.outcome.evaluation.heartbeat
+        - agent.session.outcome.evaluation.completed
+        - agent.session.outcome.evaluation.failed
+        - agent.session.outcome.evaluation.interrupted
         - error
+        - agent.session.budget_consumed_percentage
         - agent.session.environment.ready
         - agent.session.environment.suspended
         - agent.session.environment.expired
@@ -110132,322 +111311,6 @@ components:
         - deleted
       additionalProperties: false
       description: Confirmation that an immutable session artifact was deleted.
-    McpApprovalDecisionParam:
-      type: string
-      enum:
-        - approve
-        - deny
-        - cancel
-    McpApprovalResponseParamMcpToolCall:
-      type: object
-      properties:
-        type:
-          type: string
-          const: mcp_tool_call
-          default: mcp_tool_call
-          description: The type of the object. Always `mcp_tool_call`.
-        decision:
-          $ref: "#/components/schemas/McpApprovalDecisionParam"
-          description: Cancel dismisses this request without cancelling the session or turn.
-      required:
-        - type
-        - decision
-      additionalProperties: false
-    McpApprovalResponseParam:
-      oneOf:
-        - $ref: "#/components/schemas/McpApprovalResponseParamMcpToolCall"
-      discriminator:
-        propertyName: type
-        mapping:
-          mcp_tool_call: "#/components/schemas/McpApprovalResponseParamMcpToolCall"
-      x-oai-discriminator-values:
-        - mcp_tool_call
-      description: The user's decision for a pending MCP tool call.
-    SessionInputParamAgentSessionInputMcpApprovalRequestResult:
-      type: object
-      properties:
-        type:
-          type: string
-          const: agent.session.input.mcp_approval_request_result
-          default: agent.session.input.mcp_approval_request_result
-          description: The type of the object. Always
-            `agent.session.input.mcp_approval_request_result`.
-        request_id:
-          type: string
-          minLength: 0
-          maxLength: 1048576
-          description: The opaque approval ID from the required action.
-        response:
-          $ref: "#/components/schemas/McpApprovalResponseParam"
-      required:
-        - type
-        - request_id
-        - response
-      additionalProperties: false
-      description: Responds to a pending MCP tool-call approval request.
-    BrowserAuthenticationFieldValueParam:
-      type: object
-      properties:
-        field_id:
-          type: string
-          minLength: 0
-          maxLength: 1048576
-          description: The field ID from the required action.
-        value:
-          type: string
-          minLength: 0
-          maxLength: 16384
-          description: The value to enter into the registered control.
-      required:
-        - field_id
-        - value
-      additionalProperties: false
-      description: One user-entered value, including non-password fields such as an
-        email address.
-    ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam:
-      type: object
-      properties:
-        type:
-          type: string
-          const: browser_authentication
-          default: browser_authentication
-        action:
-          type: string
-          const: submit
-          default: submit
-        fields:
-          type: array
-          items:
-            $ref: "#/components/schemas/BrowserAuthenticationFieldValueParam"
-          minItems: 0
-          maxItems: 6
-          description: Values for up to six active fields in the required action. The
-            submitted field-value mapping and selected option must fit within
-            120 KiB of JSON.
-        selected_option:
-          type:
-            - string
-            - "null"
-          minLength: 0
-          maxLength: 1048576
-          description: The chosen method. Required when the required action contains
-            options.
-      required:
-        - type
-        - action
-        - fields
-      additionalProperties: false
-    ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam:
-      type: object
-      properties:
-        type:
-          type: string
-          const: browser_authentication
-          default: browser_authentication
-        action:
-          type: string
-          const: cancel
-          default: cancel
-      required:
-        - type
-        - action
-      additionalProperties: false
-    ComputerUseApprovalResponseParamBrowserAuthentication:
-      oneOf:
-        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
-            onSubmitParam"
-        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
-            onCancelParam"
-      discriminator:
-        propertyName: action
-        mapping:
-          submit: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentica\
-            tionSubmitParam"
-          cancel: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentica\
-            tionCancelParam"
-      x-oai-discriminator-values:
-        - submit
-        - cancel
-      properties:
-        type:
-          type: string
-          enum:
-            - browser_authentication
-      required:
-        - type
-    BrowserOriginAccessDecisionParam:
-      type: string
-      enum:
-        - approve
-        - deny
-        - cancel
-      x-enumDescriptions:
-        - Allow the browser to access this origin.
-        - Deny access to this origin.
-        - Dismiss this request without approving access.
-      description: The user's decision for a browser origin access request.
-    ComputerUseApprovalResponseParamBrowserOriginAccessParam:
-      type: object
-      properties:
-        type:
-          type: string
-          const: browser_origin_access
-          default: browser_origin_access
-        decision:
-          $ref: "#/components/schemas/BrowserOriginAccessDecisionParam"
-          description: Whether to allow, deny, or cancel the requested origin access.
-      required:
-        - type
-        - decision
-      additionalProperties: false
-    ComputerUseApprovalResponseParam:
-      oneOf:
-        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
-            on"
-        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserOriginAccess\
-            Param"
-      discriminator:
-        propertyName: type
-        mapping:
-          browser_authentication: "#/components/schemas/ComputerUseApprovalResponseParamB\
-            rowserAuthentication"
-          browser_origin_access: "#/components/schemas/ComputerUseApprovalResponseParamBr\
-            owserOriginAccessParam"
-      x-oai-discriminator-values:
-        - browser_authentication
-        - browser_origin_access
-    SessionInputParamAgentSessionInputComputerUseApprovalRequestResult:
-      type: object
-      properties:
-        type:
-          type: string
-          const: agent.session.input.computer_use_approval_request_result
-          default: agent.session.input.computer_use_approval_request_result
-          description: The type of the object. Always
-            `agent.session.input.computer_use_approval_request_result`.
-        request_id:
-          type: string
-          minLength: 0
-          maxLength: 1048576
-          description: The registered request ID from the required action.
-        response:
-          $ref: "#/components/schemas/ComputerUseApprovalResponseParam"
-          description: The response for this request type.
-      required:
-        - type
-        - request_id
-        - response
-      additionalProperties: false
-      description: Responds to a pending Computer Use approval request.
-    SessionInputParamAgentSessionInputMessage:
-      type: object
-      properties:
-        type:
-          type: string
-          const: agent.session.input.message
-          default: agent.session.input.message
-          description: The type of the object. Always `agent.session.input.message`.
-        input:
-          type: array
-          items:
-            $ref: "#/components/schemas/InputMessageParam"
-          minItems: 0
-          maxItems: 16384
-          description: The user messages to add to the session.
-      required:
-        - type
-        - input
-      additionalProperties: false
-      description: Adds one or more user messages and starts a turn.
-    SessionInputParamAgentSessionInputCancel:
-      type: object
-      properties:
-        type:
-          type: string
-          const: agent.session.input.cancel
-          default: agent.session.input.cancel
-          description: The type of the object. Always `agent.session.input.cancel`.
-      required:
-        - type
-      additionalProperties: false
-      description: Cancels the session's active turn.
-    FunctionCallOutputParam:
-      oneOf:
-        - type: string
-          minLength: 0
-          maxLength: 1048576
-        - type: array
-          items:
-            $ref: "#/components/schemas/InputContentParam"
-          minItems: 0
-          maxItems: 16384
-      description: A function result represented as text or supported model-input content.
-    SessionInputParamAgentSessionInputToolResult:
-      type: object
-      properties:
-        type:
-          type: string
-          const: agent.session.input.tool_result
-          default: agent.session.input.tool_result
-          description: The type of the object. Always `agent.session.input.tool_result`.
-        turn_id:
-          type: string
-          minLength: 0
-          maxLength: 1048576
-          description: The ID of the turn that requested the function call.
-        call_id:
-          type: string
-          minLength: 0
-          maxLength: 1048576
-          description: The ID of the function call.
-        success:
-          type: boolean
-          description: Whether the function call succeeded.
-        output:
-          anyOf:
-            - $ref: "#/components/schemas/FunctionCallOutputParam"
-            - type: "null"
-          description: The function result when the call succeeded.
-        error:
-          type:
-            - string
-            - "null"
-          minLength: 0
-          maxLength: 1048576
-          description: The error message when the call failed.
-      required:
-        - type
-        - turn_id
-        - call_id
-        - success
-      additionalProperties: false
-      description: Submits the result of a function call.
-    SessionInputParam:
-      oneOf:
-        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputMcpApprovalReques\
-            tResult"
-        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputComputerUseApprov\
-            alRequestResult"
-        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputMessage"
-        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputCancel"
-        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
-      discriminator:
-        propertyName: type
-        mapping:
-          agent.session.input.mcp_approval_request_result: "#/components/schemas/SessionI\
-            nputParamAgentSessionInputMcpApprovalRequestResult"
-          agent.session.input.computer_use_approval_request_result: "#/components/schemas\
-            /SessionInputParamAgentSessionInputComputerUseApprovalRequestResult"
-          agent.session.input.message: "#/components/schemas/SessionInputParamAgentSessionInputMessage"
-          agent.session.input.cancel: "#/components/schemas/SessionInputParamAgentSessionInputCancel"
-          agent.session.input.tool_result: "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
-      x-oai-discriminator-values:
-        - agent.session.input.mcp_approval_request_result
-        - agent.session.input.computer_use_approval_request_result
-        - agent.session.input.message
-        - agent.session.input.cancel
-        - agent.session.input.tool_result
-      description: Input submitted to an existing session.
     CreateSessionEventsParams:
       type: object
       properties:
@@ -111590,6 +112453,278 @@ components:
         - deleted
       additionalProperties: false
       description: Confirmation that a vault credential was deleted.
+    CreationOrder:
+      type: string
+      enum:
+        - asc
+        - desc
+    OrganizationWebhookEndpointBody:
+      properties:
+        id:
+          type: string
+          description: The unique ID of the webhook endpoint.
+        object:
+          type: string
+          const: webhook_endpoint
+          description: The object type, which is always webhook_endpoint.
+          default: webhook_endpoint
+        created_at:
+          type: integer
+          format: unixtime
+          description: The Unix timestamp when the endpoint was created.
+        name:
+          type: string
+          description: The human-readable name of the endpoint.
+        url:
+          type: string
+          description: The HTTPS URL that receives webhook deliveries.
+        event_types:
+          items:
+            type: string
+          type: array
+          description: The event types that trigger deliveries to this endpoint.
+        signing_secret_hint:
+          anyOf:
+            - type: string
+              description: A masked hint for the endpoint's signing secret.
+            - type: "null"
+        updated_at:
+          anyOf:
+            - type: integer
+              format: unixtime
+              description: Last configuration or signing-secret change. Null for legacy
+                endpoints without a timestamp.
+            - type: "null"
+      type: object
+      required:
+        - id
+        - object
+        - created_at
+        - name
+        - url
+        - event_types
+        - signing_secret_hint
+        - updated_at
+    OrganizationWebhookEndpointListResource:
+      properties:
+        object:
+          type: string
+          const: list
+          description: The object type, which is always list.
+          default: list
+        data:
+          items:
+            $ref: "#/components/schemas/OrganizationWebhookEndpointBody"
+          type: array
+          description: The webhook endpoints in this page.
+        first_id:
+          anyOf:
+            - type: string
+              description: The ID of the first endpoint in this page.
+            - type: "null"
+        last_id:
+          anyOf:
+            - type: string
+              description: The ID of the last endpoint in this page.
+            - type: "null"
+        has_more:
+          type: boolean
+          description: Whether more webhook endpoints are available.
+      type: object
+      required:
+        - object
+        - data
+        - first_id
+        - last_id
+        - has_more
+    OrganizationCreateEndpointBody:
+      properties:
+        name:
+          type: string
+          maxLength: 256
+          minLength: 1
+          description: A human-readable name for the webhook endpoint.
+        url:
+          type: string
+          maxLength: 2048
+          pattern: ^https://[^/\s?#]+
+          description: The HTTPS URL that receives webhook deliveries.
+        event_types:
+          items:
+            type: string
+            minLength: 1
+          type: array
+          minItems: 1
+          description: The event types that trigger deliveries to this endpoint.
+      additionalProperties: false
+      type: object
+      required:
+        - name
+        - url
+        - event_types
+    OrganizationWebhookEndpointWithSecretResource:
+      properties:
+        id:
+          type: string
+          description: The unique ID of the webhook endpoint.
+        object:
+          type: string
+          const: webhook_endpoint
+          description: The object type, which is always webhook_endpoint.
+          default: webhook_endpoint
+        created_at:
+          type: integer
+          format: unixtime
+          description: The Unix timestamp when the endpoint was created.
+        name:
+          type: string
+          description: The human-readable name of the endpoint.
+        url:
+          type: string
+          description: The HTTPS URL that receives webhook deliveries.
+        event_types:
+          items:
+            type: string
+          type: array
+          description: The event types that trigger deliveries to this endpoint.
+        signing_secret_hint:
+          anyOf:
+            - type: string
+              description: A masked hint for the endpoint's signing secret.
+            - type: "null"
+        updated_at:
+          anyOf:
+            - type: integer
+              format: unixtime
+              description: Last configuration or signing-secret change. Null for legacy
+                endpoints without a timestamp.
+            - type: "null"
+        signing_secret:
+          type: string
+          description: The endpoint's signing secret. This is returned only when the
+            endpoint is created or the secret is rotated.
+      type: object
+      required:
+        - id
+        - object
+        - created_at
+        - name
+        - url
+        - event_types
+        - signing_secret_hint
+        - updated_at
+        - signing_secret
+    OrganizationUpdateEndpointBody:
+      properties:
+        name:
+          type: string
+          maxLength: 256
+          minLength: 1
+          description: A new human-readable name for the webhook endpoint.
+        url:
+          type: string
+          maxLength: 2048
+          pattern: ^https://[^/\s?#]+
+          description: A new HTTPS URL that receives webhook deliveries.
+        event_types:
+          items:
+            type: string
+            minLength: 1
+          type: array
+          minItems: 1
+          description: The complete set of event types that should trigger deliveries.
+      additionalProperties: false
+      type: object
+      required: []
+    OrganizationDeletedWebhookEndpointResource:
+      properties:
+        id:
+          type: string
+          description: The ID of the deleted webhook endpoint.
+        object:
+          type: string
+          const: webhook_endpoint.deleted
+          description: The object type, which is always webhook_endpoint.deleted.
+          default: webhook_endpoint.deleted
+        deleted:
+          type: boolean
+          const: true
+          description: Always true after deletion.
+          default: true
+      type: object
+      required:
+        - id
+        - object
+        - deleted
+      description: Confirmation that the organization webhook endpoint was deleted.
+    OrganizationRotateSecretBody:
+      properties:
+        keep_old_secret_active_for_24_hours:
+          type: boolean
+          description: Whether to keep the previous signing secret valid for 24 hours
+            after rotation. Defaults to true for workspace safety alerts and
+            false for other organization webhooks. Set to false to invalidate
+            the previous secret immediately.
+      additionalProperties: false
+      type: object
+      required: []
+    OrganizationTestEndpointBody:
+      properties:
+        event_type:
+          type: string
+          minLength: 1
+          description: The event type to send as a sample delivery.
+      additionalProperties: false
+      type: object
+      required:
+        - event_type
+    OrganizationWebhookEndpointTestResultResource:
+      properties:
+        object:
+          type: string
+          const: webhook_endpoint.test
+          description: The object type, which is always webhook_endpoint.test.
+          default: webhook_endpoint.test
+        webhook_endpoint_id:
+          type: string
+          description: The ID of the webhook endpoint that received the test.
+        event_type:
+          type: string
+          description: The event type sent in the test.
+        status_code:
+          type: integer
+          description: The HTTP status code returned by the endpoint.
+        success:
+          type: boolean
+          const: true
+          description: Whether the test request completed. Always true for returned
+            results; use status_code to determine the endpoint response.
+          default: true
+      type: object
+      required:
+        - object
+        - webhook_endpoint_id
+        - event_type
+        - status_code
+        - success
+      description: The destination response for an organization webhook test delivery.
+    OrganizationWebhookEventTypeListResource:
+      properties:
+        object:
+          type: string
+          const: list
+          description: The object type, which is always list.
+          default: list
+        data:
+          items:
+            type: string
+          type: array
+          description: The webhook event types available to the authenticated organization.
+      type: object
+      required:
+        - object
+        - data
+      description: Webhook event types available to the authenticated organization.
     WebhookEndpointBody:
       properties:
         id:
@@ -111693,6 +112828,7 @@ components:
         - agent.environment.failed
         - agent.environment.suspended
         - agent.environment.expired
+        - agent.fleet.finished
         - agent.session.created
         - agent.session.action_required
         - agent.session.in_progress
@@ -122647,6 +123783,7 @@ components:
             - gpt-rosalind-research
             - gpt-6-rosalind
             - gpt-6.2-astra-law
+            - gpt-6.3-astra-law
             - gpt-6-astra-healthcare
             - gpt-6.1-sol-healthcare
             - gpt-6.2-astra-healthcare
