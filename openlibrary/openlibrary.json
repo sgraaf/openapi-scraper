@@ -3251,6 +3251,51 @@
         }
       }
     },
+    "/stats/readinglog.json": {
+      "get": {
+        "summary": "Readinglog Json",
+        "description": "The counts behind /stats/readinglog as aligned daily series.",
+        "operationId": "readinglog_json_stats_readinglog_json_get",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 400,
+              "exclusiveMinimum": 0,
+              "description": "How many days up to today.",
+              "default": 90,
+              "title": "Days"
+            },
+            "description": "How many days up to today."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivitySeries"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/search.json": {
       "get": {
         "tags": [
