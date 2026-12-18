@@ -143,6 +143,42 @@
         }
       }
     },
+    "/account/login/otp/issue": {
+      "post": {
+        "summary": "Login Otp Issue",
+        "description": "Email a one-time password to the address the OTP login dialog submitted.\n\nOnly a 429 from archive.org changes the status; every other error is a 200.",
+        "operationId": "login_otp_issue_account_login_otp_issue_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_login_otp_issue_account_login_otp_issue_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/account/logout": {
       "post": {
         "summary": "Logout",
@@ -154,6 +190,69 @@
             "content": {
               "application/json": {
                 "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/validate": {
+      "get": {
+        "summary": "Account Validate",
+        "description": "Check whether a signup email or username is still available.\n\nEach field is checked only when its query parameter is present, and its error\nmessage is null when the value can be used.",
+        "operationId": "account_validate_account_validate_get",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Email"
+            }
+          },
+          {
+            "name": "username",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Username"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountValidationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
               }
             }
           }
@@ -435,7 +534,7 @@
     "/borrow/ia/{ocaid}": {
       "get": {
         "summary": "Checkout With Ocaid Get",
-        "description": "Redirect shim: translates an IA identifier into the canonical OL\n/borrow URL. Mirrors the legacy web.py checkout_with_ocaid.GET, which\nredirects rather than forwarding in-process -- unlike POST below, this\nis browser-navigable, so it should land on (and become bookmarkable at)\nthe canonical URL rather than staying on this one.",
+        "description": "Redirect shim: translates an IA identifier into the canonical OL\n/borrow URL. Unlike POST below, this is browser-navigable, so it should\nland on (and become bookmarkable at) the canonical URL rather than\nstaying on this one.",
         "operationId": "checkout_with_ocaid_get_borrow_ia__ocaid__get",
         "parameters": [
           {
@@ -5199,6 +5298,37 @@
         "title": "AccountLoansResponse",
         "description": "Response model for /account/loans.json."
       },
+      "AccountValidationResponse": {
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email",
+            "description": "Why the email can't be used, or null if it can"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username",
+            "description": "Why the username can't be used, or null if it can"
+          }
+        },
+        "type": "object",
+        "title": "AccountValidationResponse",
+        "description": "Response model for /account/validate."
+      },
       "ActivitySeries": {
         "properties": {
           "dates": {
@@ -5456,6 +5586,17 @@
         },
         "type": "object",
         "title": "Body_import_preview_json_post_import_preview_json_post"
+      },
+      "Body_login_otp_issue_account_login_otp_issue_post": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "Body_login_otp_issue_account_login_otp_issue_post"
       },
       "Body_work_covers_save_works__olid__covers_json_post": {
         "properties": {
@@ -6354,13 +6495,16 @@
         "properties": {
           "master": {
             "type": "string",
+            "pattern": "^/authors/OL\\d+A$",
             "title": "Master"
           },
           "duplicates": {
             "items": {
-              "type": "string"
+              "type": "string",
+              "pattern": "^/authors/OL\\d+A$"
             },
             "type": "array",
+            "minItems": 1,
             "title": "Duplicates"
           },
           "mrid": {
