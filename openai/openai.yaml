@@ -48336,7 +48336,9 @@ components:
           properties:
             url:
               type: string
-              description: Either a URL of the image or the base64 encoded image data.
+              description: A fully qualified image URL or a Base64 data URL with the image's
+                media type. For a PNG, prefix the Base64 data with
+                `data:image/png;base64,`.
               format: uri
             detail:
               type: string
@@ -50244,13 +50246,27 @@ components:
                 - "null"
               default: false
             max_tokens:
-              description: |
-                The maximum number of [tokens](https://platform.openai.com/tokenizer) that can be generated in the
-                chat completion. This value can be used to control
-                [costs](https://openai.com/api/pricing/) for text generated via API.
+              description: >
+                The maximum number of
+                [tokens](https://platform.openai.com/tokenizer) that can be
+                generated in the
 
-                This value is now deprecated in favor of `max_completion_tokens`, and is
-                not compatible with [o-series models](https://developers.openai.com/api/docs/guides/reasoning).
+                chat completion. This value can be used to control
+
+                [costs](https://openai.com/api/pricing/) for text generated via
+                API.
+
+
+                `max_tokens` is deprecated. [O-series
+                models](https://developers.openai.com/api/docs/guides/reasoning)
+
+                and some other reasoning models reject it. To set a limit,
+                remove
+
+                `max_tokens` and set `max_completion_tokens` to a positive
+                integer.
+
+                The limit includes both visible output and reasoning tokens.
               type:
                 - integer
                 - "null"
@@ -51154,7 +51170,15 @@ components:
       properties:
         input:
           description: |
-            Input text to embed, encoded as a string or array of tokens. To embed multiple inputs in a single request, pass an array of strings or array of token arrays. The input must not exceed the max input tokens for the model (8192 tokens for all embedding models), cannot be an empty string, and any array must be 2048 dimensions or less. [Example Python code](https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken) for counting tokens. In addition to the per-input token limit, all embedding models enforce a maximum of 300,000 tokens summed across all inputs in a single request.
+            To [embed one input](https://developers.openai.com/api/docs/guides/embeddings#how-to-get-embeddings),
+            send a nonempty string or a nonempty array of token IDs. For a batch,
+            send 1 to 2,048 inputs. Send strings and token arrays in separate batches.
+            If you split a batch, keep a list of the original input positions for
+            each request. Use the result's `index` to look up the original position
+            in that request's list.
+
+            Limit each input to 8,192 tokens and the sum across all inputs to
+            300,000 tokens per request. See [how to count tokens in Python](https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken).
           example: The quick brown fox jumped over the lazy dog
           oneOf:
             - type: string
@@ -62900,6 +62924,10 @@ components:
                 like 0.2 will make it more focused and deterministic.
 
                 We generally recommend altering this or `top_p` but not both.
+
+                When creating a response or chat completion, omit `temperature`
+
+                if your model and reasoning effort require the default of `1`.
             - type: "null"
         top_p:
           anyOf:
@@ -62908,21 +62936,19 @@ components:
               maximum: 1
               default: 1
               example: 1
-              description: >
-                An alternative to sampling with temperature, called nucleus
-                sampling,
-
-                where the model considers the results of the tokens with top_p
-                probability
-
-                mass. So 0.1 means only the tokens comprising the top 10%
-                probability mass
-
+              description: |
+                An alternative to sampling with temperature, called nucleus sampling,
+                where the model considers the results of the tokens with top_p probability
+                mass. So 0.1 means only the tokens comprising the top 10% probability mass
                 are considered.
 
-
-                We generally recommend altering this or `temperature` but not
-                both.
+                We generally recommend altering this or `temperature` but not both.
+                The schema lists `1` as the default. When creating a response or
+                chat completion, omit `top_p` to use the default for your model
+                and API. Responses can reject an explicit `1` with reasoning
+                enabled. Chat Completions can reject `0` even with reasoning
+                disabled. See the
+                [reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
             - type: "null"
         user:
           type:
@@ -75732,7 +75758,10 @@ components:
         mode:
           $ref: "#/components/schemas/ReasoningModeEnum"
           description: |
-            Controls the reasoning execution mode for the request.
+            Controls the reasoning execution mode for the request. Some models
+            support only `standard`. With those models, omit `reasoning.mode`
+            to use the default. See
+            [reasoning modes](https://developers.openai.com/api/docs/guides/reasoning#reasoning-mode).
 
             When returned on a response, this is the effective execution mode.
         effort:
@@ -75815,25 +75844,22 @@ components:
             - xhigh
             - max
           default: medium
-          description: >
-            Constrains effort on reasoning for reasoning models. Currently
-            supported
+          description: |
+            Controls how much the model reasons. Lower effort can reduce latency and
+            reasoning token use. Supported values and defaults depend on the model
+            and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+            `xhigh`, and `max`.
 
-            values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and
-            `max`.
+            The schema lists `medium` as the default. If you omit this field, the
+            model's default can be `none`. If you need `medium`, set it explicitly
+            when supported. A client that inserts `medium` can enable reasoning and
+            cause the API to reject a custom `temperature` or `top_p`.
 
-            Reducing reasoning effort can result in faster responses and fewer
-            tokens
-
-            used on reasoning in a response. Not all reasoning models support
-            every
-
-            value. See the
-
-            [reasoning
-            guide](https://developers.openai.com/api/docs/guides/reasoning)
-
-            for model-specific support.
+            When creating a response, use `reasoning.effort`. In Chat Completions,
+            use `reasoning_effort`. The same model can accept `max` on Responses
+            and reject it on Chat Completions. Chat Completions can reject an
+            explicit `null`. See the
+            [reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
         - type: "null"
     ReasoningItem:
       type: object
@@ -78400,6 +78426,13 @@ components:
         prompt:
           deprecated: true
           $ref: "#/components/schemas/Prompt"
+          description: |
+            You can no longer use a saved prompt to create a response. If the API
+            returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+            `error.param` set to `prompt`, [move the prompt into your application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+            Remove `prompt`, fill in the template variables, and send `model` and
+            `input` explicitly. Preserve the message roles, instructions, tools, and
+            other settings.
     ResponseQueuedEvent:
       type: object
       title: ResponseQueuedEvent
@@ -100166,11 +100199,9 @@ components:
           description: Identifier for the ChatKit session.
         object:
           type: string
-          enum:
-            - chatkit.session
+          const: chatkit.session
           description: Type discriminator that is always `chatkit.session`.
           default: chatkit.session
-          x-stainless-const: true
         expires_at:
           type: integer
           format: unixtime
@@ -100282,12 +100313,10 @@ components:
       properties:
         anchor:
           type: string
-          enum:
-            - created_at
+          const: created_at
           description: Base timestamp used to calculate expiration. Currently fixed to
             `created_at`.
           default: created_at
-          x-stainless-const: true
         seconds:
           type: integer
           maximum: 600
@@ -100405,11 +100434,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - input_text
+          const: input_text
           description: Type discriminator that is always `input_text`.
           default: input_text
-          x-stainless-const: true
         text:
           type: string
           description: Plain-text content supplied by the user.
@@ -100423,11 +100450,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - quoted_text
+          const: quoted_text
           description: Type discriminator that is always `quoted_text`.
           default: quoted_text
-          x-stainless-const: true
         text:
           type: string
           description: Quoted text content.
@@ -100508,11 +100533,9 @@ components:
           description: Identifier of the thread item.
         object:
           type: string
-          enum:
-            - chatkit.thread_item
+          const: chatkit.thread_item
           description: Type discriminator that is always `chatkit.thread_item`.
           default: chatkit.thread_item
-          x-stainless-const: true
         created_at:
           type: integer
           format: unixtime
@@ -100522,10 +100545,8 @@ components:
           description: Identifier of the parent thread.
         type:
           type: string
-          enum:
-            - chatkit.user_message
+          const: chatkit.user_message
           default: chatkit.user_message
-          x-stainless-const: true
         content:
           items:
             oneOf:
@@ -100564,11 +100585,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - file
+          const: file
           description: Type discriminator that is always `file`.
           default: file
-          x-stainless-const: true
         filename:
           type: string
           description: Filename referenced by the annotation.
@@ -100582,11 +100601,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - file
+          const: file
           description: Type discriminator that is always `file` for this annotation.
           default: file
-          x-stainless-const: true
         source:
           $ref: "#/components/schemas/FileAnnotationSource"
           description: File attachment referenced by the annotation.
@@ -100600,11 +100617,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - url
+          const: url
           description: Type discriminator that is always `url`.
           default: url
-          x-stainless-const: true
         url:
           type: string
           format: uri
@@ -100619,11 +100634,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - url
+          const: url
           description: Type discriminator that is always `url` for this annotation.
           default: url
-          x-stainless-const: true
         source:
           $ref: "#/components/schemas/UrlAnnotationSource"
           description: URL referenced by the annotation.
@@ -100637,11 +100650,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - output_text
+          const: output_text
           description: Type discriminator that is always `output_text`.
           default: output_text
-          x-stainless-const: true
         text:
           type: string
           description: Assistant generated text.
@@ -100669,11 +100680,9 @@ components:
           description: Identifier of the thread item.
         object:
           type: string
-          enum:
-            - chatkit.thread_item
+          const: chatkit.thread_item
           description: Type discriminator that is always `chatkit.thread_item`.
           default: chatkit.thread_item
-          x-stainless-const: true
         created_at:
           type: integer
           format: unixtime
@@ -100683,11 +100692,9 @@ components:
           description: Identifier of the parent thread.
         type:
           type: string
-          enum:
-            - chatkit.assistant_message
+          const: chatkit.assistant_message
           description: Type discriminator that is always `chatkit.assistant_message`.
           default: chatkit.assistant_message
-          x-stainless-const: true
         content:
           items:
             $ref: "#/components/schemas/ResponseOutputText"
@@ -100710,11 +100717,9 @@ components:
           description: Identifier of the thread item.
         object:
           type: string
-          enum:
-            - chatkit.thread_item
+          const: chatkit.thread_item
           description: Type discriminator that is always `chatkit.thread_item`.
           default: chatkit.thread_item
-          x-stainless-const: true
         created_at:
           type: integer
           format: unixtime
@@ -100724,11 +100729,9 @@ components:
           description: Identifier of the parent thread.
         type:
           type: string
-          enum:
-            - chatkit.widget
+          const: chatkit.widget
           description: Type discriminator that is always `chatkit.widget`.
           default: chatkit.widget
-          x-stainless-const: true
         widget:
           type: string
           description: Serialized widget payload rendered in the UI.
@@ -100754,11 +100757,9 @@ components:
           description: Identifier of the thread item.
         object:
           type: string
-          enum:
-            - chatkit.thread_item
+          const: chatkit.thread_item
           description: Type discriminator that is always `chatkit.thread_item`.
           default: chatkit.thread_item
-          x-stainless-const: true
         created_at:
           type: integer
           format: unixtime
@@ -100768,11 +100769,9 @@ components:
           description: Identifier of the parent thread.
         type:
           type: string
-          enum:
-            - chatkit.client_tool_call
+          const: chatkit.client_tool_call
           description: Type discriminator that is always `chatkit.client_tool_call`.
           default: chatkit.client_tool_call
-          x-stainless-const: true
         status:
           $ref: "#/components/schemas/ClientToolCallStatus"
           description: Execution status for the tool call.
@@ -100817,11 +100816,9 @@ components:
           description: Identifier of the thread item.
         object:
           type: string
-          enum:
-            - chatkit.thread_item
+          const: chatkit.thread_item
           description: Type discriminator that is always `chatkit.thread_item`.
           default: chatkit.thread_item
-          x-stainless-const: true
         created_at:
           type: integer
           format: unixtime
@@ -100831,11 +100828,9 @@ components:
           description: Identifier of the parent thread.
         type:
           type: string
-          enum:
-            - chatkit.task
+          const: chatkit.task
           description: Type discriminator that is always `chatkit.task`.
           default: chatkit.task
-          x-stainless-const: true
         task_type:
           $ref: "#/components/schemas/TaskType"
           description: Subtype for the task.
@@ -100893,11 +100888,9 @@ components:
           description: Identifier of the thread item.
         object:
           type: string
-          enum:
-            - chatkit.thread_item
+          const: chatkit.thread_item
           description: Type discriminator that is always `chatkit.thread_item`.
           default: chatkit.thread_item
-          x-stainless-const: true
         created_at:
           type: integer
           format: unixtime
@@ -100907,11 +100900,9 @@ components:
           description: Identifier of the parent thread.
         type:
           type: string
-          enum:
-            - chatkit.task_group
+          const: chatkit.task_group
           description: Type discriminator that is always `chatkit.task_group`.
           default: chatkit.task_group
-          x-stainless-const: true
         tasks:
           items:
             $ref: "#/components/schemas/TaskGroupTask"
@@ -100942,11 +100933,9 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - list
+          const: list
           description: The type of object returned, must be `list`.
           default: list
-          x-stainless-const: true
         data:
           items:
             $ref: "#/components/schemas/ThreadItem"
@@ -100978,11 +100967,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - active
+          const: active
           description: Status discriminator that is always `active`.
           default: active
-          x-stainless-const: true
       type: object
       required:
         - type
@@ -100992,11 +100979,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - locked
+          const: locked
           description: Status discriminator that is always `locked`.
           default: locked
-          x-stainless-const: true
         reason:
           anyOf:
             - type: string
@@ -101013,11 +100998,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - closed
+          const: closed
           description: Status discriminator that is always `closed`.
           default: closed
-          x-stainless-const: true
         reason:
           anyOf:
             - type: string
@@ -101037,11 +101020,9 @@ components:
           description: Identifier of the thread.
         object:
           type: string
-          enum:
-            - chatkit.thread
+          const: chatkit.thread
           description: Type discriminator that is always `chatkit.thread`.
           default: chatkit.thread
-          x-stainless-const: true
         created_at:
           type: integer
           format: unixtime
@@ -101089,11 +101070,9 @@ components:
           description: Identifier of the deleted thread.
         object:
           type: string
-          enum:
-            - chatkit.thread.deleted
+          const: chatkit.thread.deleted
           description: Type discriminator that is always `chatkit.thread.deleted`.
           default: chatkit.thread.deleted
-          x-stainless-const: true
         deleted:
           type: boolean
           description: Indicates that the thread has been deleted.
@@ -101108,11 +101087,9 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - list
+          const: list
           description: The type of object returned, must be `list`.
           default: list
-          x-stainless-const: true
         data:
           items:
             $ref: "#/components/schemas/ThreadResource"
@@ -119339,7 +119316,10 @@ components:
         mode:
           $ref: "#/components/schemas/BetaReasoningModeEnum"
           description: |
-            Controls the reasoning execution mode for the request.
+            Controls the reasoning execution mode for the request. Some models
+            support only `standard`. With those models, omit `reasoning.mode`
+            to use the default. See
+            [reasoning modes](https://developers.openai.com/api/docs/guides/reasoning#reasoning-mode).
 
             When returned on a response, this is the effective execution mode.
         effort:
@@ -119447,25 +119427,22 @@ components:
             - xhigh
             - max
           default: medium
-          description: >
-            Constrains effort on reasoning for reasoning models. Currently
-            supported
+          description: |
+            Controls how much the model reasons. Lower effort can reduce latency and
+            reasoning token use. Supported values and defaults depend on the model
+            and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+            `xhigh`, and `max`.
 
-            values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and
-            `max`.
+            The schema lists `medium` as the default. If you omit this field, the
+            model's default can be `none`. If you need `medium`, set it explicitly
+            when supported. A client that inserts `medium` can enable reasoning and
+            cause the API to reject a custom `temperature` or `top_p`.
 
-            Reducing reasoning effort can result in faster responses and fewer
-            tokens
-
-            used on reasoning in a response. Not all reasoning models support
-            every
-
-            value. See the
-
-            [reasoning
-            guide](https://developers.openai.com/api/docs/guides/reasoning)
-
-            for model-specific support.
+            When creating a response, use `reasoning.effort`. In Chat Completions,
+            use `reasoning_effort`. The same model can accept `max` on Responses
+            and reject it on Chat Completions. Chat Completions can reject an
+            explicit `null`. See the
+            [reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
         - type: "null"
     BetaReasoningModeEnum:
       anyOf:
@@ -129679,6 +129656,13 @@ components:
         prompt:
           deprecated: true
           $ref: "#/components/schemas/BetaPrompt"
+          description: |
+            You can no longer use a saved prompt to create a response. If the API
+            returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+            `error.param` set to `prompt`, [move the prompt into your application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+            Remove `prompt`, fill in the template variables, and send `model` and
+            `input` explicitly. Preserve the message roles, instructions, tools, and
+            other settings.
     BetaPrompt:
       anyOf:
         - type: object
@@ -129781,6 +129765,10 @@ components:
                 like 0.2 will make it more focused and deterministic.
 
                 We generally recommend altering this or `top_p` but not both.
+
+                When creating a response or chat completion, omit `temperature`
+
+                if your model and reasoning effort require the default of `1`.
             - type: "null"
         top_p:
           anyOf:
@@ -129789,21 +129777,19 @@ components:
               maximum: 1
               default: 1
               example: 1
-              description: >
-                An alternative to sampling with temperature, called nucleus
-                sampling,
-
-                where the model considers the results of the tokens with top_p
-                probability
-
-                mass. So 0.1 means only the tokens comprising the top 10%
-                probability mass
-
+              description: |
+                An alternative to sampling with temperature, called nucleus sampling,
+                where the model considers the results of the tokens with top_p probability
+                mass. So 0.1 means only the tokens comprising the top 10% probability mass
                 are considered.
 
-
-                We generally recommend altering this or `temperature` but not
-                both.
+                We generally recommend altering this or `temperature` but not both.
+                The schema lists `1` as the default. When creating a response or
+                chat completion, omit `top_p` to use the default for your model
+                and API. Responses can reject an explicit `1` with reasoning
+                enabled. Chat Completions can reject `0` even with reasoning
+                disabled. See the
+                [reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
             - type: "null"
         user:
           type:
