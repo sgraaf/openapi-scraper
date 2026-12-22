@@ -155,6 +155,165 @@
                 "$ref": "#/components/schemas/Body_login_otp_issue_account_login_otp_issue_post"
               }
             }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/verify": {
+      "get": {
+        "summary": "Account Verify",
+        "description": "Verify the token in a signup email, then log the patron in.",
+        "operationId": "account_verify_account_verify_get",
+        "parameters": [
+          {
+            "name": "t",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "T"
+            }
+          },
+          {
+            "name": "redirect",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Redirect"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/login/otp/redeem": {
+      "post": {
+        "summary": "Login Otp Redeem",
+        "description": "Log a patron in with the one-time password the login dialog submitted.\n\nSets the same login cookies as the password login and returns the\nsanitized path the browser navigates to.",
+        "operationId": "login_otp_redeem_account_login_otp_redeem_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_login_otp_redeem_account_login_otp_redeem_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/otp/issue": {
+      "post": {
+        "summary": "Otp Service Issue",
+        "description": "Issue a one-time password to a lending partner's patron.",
+        "operationId": "otp_service_issue_account_otp_issue_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_otp_service_issue_account_otp_issue_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/otp/redeem": {
+      "post": {
+        "summary": "Otp Service Redeem",
+        "description": "Redeem a one-time password a lending partner's patron submitted.",
+        "operationId": "otp_service_redeem_account_otp_redeem_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_otp_service_redeem_account_otp_redeem_post"
+              }
+            }
           }
         },
         "responses": {
@@ -1273,6 +1432,53 @@
                   "additionalProperties": true,
                   "title": "Response Import Preview Json Post Import Preview Json Post"
                 }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/people/{username}": {
+      "post": {
+        "summary": "People View Post",
+        "description": "Run one of the account actions on the admin person page.\n\nThe GET page is still web.py, so validation errors return to it with a\nflash banner instead of re-rendering its inline form errors.",
+        "operationId": "people_view_post_admin_people__username__post",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Username"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_people_view_post_admin_people__username__post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           },
@@ -3344,6 +3550,36 @@
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/query.json": {
+      "get": {
+        "summary": "Query Json",
+        "operationId": "query_json_query_json_head",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "summary": "Query Json",
+        "operationId": "query_json_query_json_head",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           }
@@ -5591,12 +5827,177 @@
         "properties": {
           "email": {
             "type": "string",
-            "title": "Email",
+            "minLength": 1,
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "Body_login_otp_issue_account_login_otp_issue_post"
+      },
+      "Body_login_otp_redeem_account_login_otp_redeem_post": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Email"
+          },
+          "otp": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Otp"
+          },
+          "redirect": {
+            "type": "string",
+            "title": "Redirect",
             "default": ""
           }
         },
         "type": "object",
-        "title": "Body_login_otp_issue_account_login_otp_issue_post"
+        "required": [
+          "email",
+          "otp"
+        ],
+        "title": "Body_login_otp_redeem_account_login_otp_redeem_post"
+      },
+      "Body_otp_service_issue_account_otp_issue_post": {
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "ip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ip"
+          },
+          "challenge_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Challenge Url"
+          },
+          "sendmail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sendmail"
+          }
+        },
+        "type": "object",
+        "title": "Body_otp_service_issue_account_otp_issue_post"
+      },
+      "Body_otp_service_redeem_account_otp_redeem_post": {
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "ip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ip"
+          },
+          "otp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Otp"
+          }
+        },
+        "type": "object",
+        "title": "Body_otp_service_redeem_account_otp_redeem_post"
+      },
+      "Body_people_view_post_admin_people__username__post": {
+        "properties": {
+          "action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email",
+            "default": ""
+          },
+          "password": {
+            "type": "string",
+            "title": "Password",
+            "default": ""
+          },
+          "tag": {
+            "type": "string",
+            "title": "Tag",
+            "default": ""
+          },
+          "bot": {
+            "type": "string",
+            "title": "Bot",
+            "default": ""
+          },
+          "dry_run": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dry Run"
+          }
+        },
+        "type": "object",
+        "title": "Body_people_view_post_admin_people__username__post"
       },
       "Body_work_covers_save_works__olid__covers_json_post": {
         "properties": {
