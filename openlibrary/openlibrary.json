@@ -3354,17 +3354,6 @@
             }
           },
           {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 100,
-              "title": "Limit"
-            }
-          },
-          {
             "name": "offset",
             "in": "query",
             "required": false,
@@ -3396,6 +3385,17 @@
                 }
               ],
               "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 100,
+              "title": "Limit"
             }
           }
         ],
@@ -3438,18 +3438,6 @@
             }
           },
           {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 1000,
-              "minimum": 0,
-              "default": 12,
-              "title": "Limit"
-            }
-          },
-          {
             "name": "offset",
             "in": "query",
             "required": false,
@@ -3481,6 +3469,18 @@
                 }
               ],
               "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 0,
+              "default": 12,
+              "title": "Limit"
             }
           },
           {
@@ -3641,19 +3641,6 @@
         "operationId": "search_json_search_json_get",
         "parameters": [
           {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "description": "Maximum number of results to return.",
-              "default": 100,
-              "title": "Limit"
-            },
-            "description": "Maximum number of results to return."
-          },
-          {
             "name": "offset",
             "in": "query",
             "required": false,
@@ -3690,6 +3677,19 @@
               "title": "Page"
             },
             "description": "Page number (1-indexed)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Maximum number of results to return.",
+              "default": 100,
+              "title": "Limit"
+            },
+            "description": "Maximum number of results to return."
           },
           {
             "name": "q",
@@ -4379,18 +4379,6 @@
             "description": "Filter by language — a MARC code (e.g. fre) or language name. The FTS backend takes one language; extra values are ignored."
           },
           {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 100,
-              "minimum": 0,
-              "default": 20,
-              "title": "Limit"
-            }
-          },
-          {
             "name": "offset",
             "in": "query",
             "required": false,
@@ -4423,6 +4411,18 @@
               ],
               "title": "Page"
             }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0,
+              "default": 20,
+              "title": "Limit"
+            }
           }
         ],
         "responses": {
@@ -4452,19 +4452,6 @@
         "summary": "Search Subjects Json",
         "operationId": "search_subjects_json_search_subjects_json_get",
         "parameters": [
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "description": "Maximum number of results to return.",
-              "default": 100,
-              "title": "Limit"
-            },
-            "description": "Maximum number of results to return."
-          },
           {
             "name": "offset",
             "in": "query",
@@ -4502,6 +4489,19 @@
               "title": "Page"
             },
             "description": "Page number (1-indexed)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Maximum number of results to return.",
+              "default": 100,
+              "title": "Limit"
+            },
+            "description": "Maximum number of results to return."
           },
           {
             "name": "q",
@@ -4544,17 +4544,6 @@
         "operationId": "search_lists_json_search_lists_json_get",
         "parameters": [
           {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 20,
-              "title": "Limit"
-            }
-          },
-          {
             "name": "offset",
             "in": "query",
             "required": false,
@@ -4586,6 +4575,17 @@
                 }
               ],
               "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 20,
+              "title": "Limit"
             }
           },
           {
@@ -4676,19 +4676,6 @@
         "operationId": "search_authors_json_search_authors_json_get",
         "parameters": [
           {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "description": "Maximum number of results to return.",
-              "default": 100,
-              "title": "Limit"
-            },
-            "description": "Maximum number of results to return."
-          },
-          {
             "name": "offset",
             "in": "query",
             "required": false,
@@ -4725,6 +4712,19 @@
               "title": "Page"
             },
             "description": "Page number (1-indexed)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Maximum number of results to return.",
+              "default": 100,
+              "title": "Limit"
+            },
+            "description": "Maximum number of results to return."
           },
           {
             "name": "q",
@@ -4808,19 +4808,6 @@
         "operationId": "search_editions_json_search_editions_json_get",
         "parameters": [
           {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "description": "Maximum number of results to return.",
-              "default": 100,
-              "title": "Limit"
-            },
-            "description": "Maximum number of results to return."
-          },
-          {
             "name": "offset",
             "in": "query",
             "required": false,
@@ -4857,6 +4844,19 @@
               "title": "Page"
             },
             "description": "Page number (1-indexed)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Maximum number of results to return.",
+              "default": 100,
+              "title": "Limit"
+            },
+            "description": "Maximum number of results to return."
           },
           {
             "name": "q",
@@ -5228,18 +5228,6 @@
             }
           },
           {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 1000,
-              "minimum": 0,
-              "default": 12,
-              "title": "Limit"
-            }
-          },
-          {
             "name": "offset",
             "in": "query",
             "required": false,
@@ -5271,6 +5259,18 @@
                 }
               ],
               "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 0,
+              "default": 12,
+              "title": "Limit"
             }
           },
           {
