@@ -3559,7 +3559,7 @@
     "/query.json": {
       "get": {
         "summary": "Query Json",
-        "operationId": "query_json_query_json_head",
+        "operationId": "query_json_query_json_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -3573,7 +3573,7 @@
       },
       "head": {
         "summary": "Query Json",
-        "operationId": "query_json_query_json_head",
+        "operationId": "query_json_query_json_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -5525,11 +5525,21 @@
             "type": "array",
             "title": "Loans",
             "description": "List of the user's current loans, each containing ocaid, book, resource_type, expiry, etc."
+          },
+          "waiting": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Waiting",
+            "description": "The user's places on waiting lists, each with identifier (the ocaid), position, wl_size and status ('available' when it is their turn)."
           }
         },
         "type": "object",
         "required": [
-          "loans"
+          "loans",
+          "waiting"
         ],
         "title": "AccountLoansResponse",
         "description": "Response model for /account/loans.json."
