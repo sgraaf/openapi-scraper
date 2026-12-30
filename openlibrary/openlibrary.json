@@ -3780,6 +3780,70 @@
         ]
       }
     },
+    "/merges": {
+      "post": {
+        "tags": [
+          "merges"
+        ],
+        "summary": "Merges Post",
+        "operationId": "merges_post_merges_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateMergeRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UpdateMergeRequest"
+                  }
+                ],
+                "title": "Body",
+                "discriminator": {
+                  "propertyName": "rtype",
+                  "mapping": {
+                    "create-request": "#/components/schemas/CreateMergeRequest",
+                    "update-request": "#/components/schemas/UpdateMergeRequest"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeRequestResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The queue refused the change, e.g. the request already exists or is closed"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          }
+        ]
+      }
+    },
     "/people/{username}/books/{key}.json": {
       "get": {
         "summary": "Get Public My Books Json",
@@ -4043,7 +4107,7 @@
     "/query.json": {
       "get": {
         "summary": "Query Json",
-        "operationId": "query_json_query_json_head",
+        "operationId": "query_json_query_json_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -4057,7 +4121,7 @@
       },
       "head": {
         "summary": "Query Json",
-        "operationId": "query_json_query_json_head",
+        "operationId": "query_json_query_json_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -4689,7 +4753,49 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "editions",
+                    "old",
+                    "new",
+                    "trending_score_hourly_sum",
+                    "trending_score_hourly_sum asc",
+                    "trending_score_hourly_sum desc",
+                    "trending",
+                    "trending asc",
+                    "trending desc",
+                    "rating",
+                    "rating asc",
+                    "rating desc",
+                    "readinglog",
+                    "want_to_read",
+                    "currently_reading",
+                    "already_read",
+                    "stopped_reading",
+                    "title",
+                    "scans",
+                    "lcc_sort",
+                    "lcc_sort asc",
+                    "lcc_sort desc",
+                    "ddc_sort",
+                    "ddc_sort asc",
+                    "ddc_sort desc",
+                    "ebook_access",
+                    "ebook_access asc",
+                    "ebook_access desc",
+                    "osp_count",
+                    "osp_count asc",
+                    "osp_count desc",
+                    "key",
+                    "key asc",
+                    "key desc",
+                    "random",
+                    "random asc",
+                    "random desc",
+                    "random.hourly",
+                    "random.daily",
+                    ""
+                  ]
                 },
                 {
                   "type": "null"
@@ -6933,6 +7039,65 @@
         "title": "CreateListResponse",
         "description": "Response model for POST /people/{username}/lists.json.\n\nUses `extra=\"allow\"` to preserve any additional fields returned\nby the underlying `site.save()` call (e.g. ``type``, ``created``,\n``last_modified``) for backward compatibility."
       },
+      "CreateMergeRequest": {
+        "properties": {
+          "rtype": {
+            "type": "string",
+            "const": "create-request",
+            "title": "Rtype"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "create-pending",
+              "create-merged"
+            ],
+            "title": "Action"
+          },
+          "mr_type": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ],
+            "title": "Mr Type"
+          },
+          "olids": {
+            "type": "string",
+            "title": "Olids"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "primary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rtype",
+          "action",
+          "mr_type",
+          "olids"
+        ],
+        "title": "CreateMergeRequest"
+      },
       "FeedResponse": {
         "properties": {
           "rows": {
@@ -7436,6 +7601,54 @@
           "duplicates"
         ],
         "title": "MergeAuthorsBody"
+      },
+      "MergeRequestResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id",
+            "description": "The new request's id, after a create"
+          },
+          "reviewer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer",
+            "description": "The new reviewer, after a claim"
+          },
+          "newStatus": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Newstatus",
+            "description": "The request's status label, after a claim or unassign"
+          }
+        },
+        "type": "object",
+        "title": "MergeRequestResponse"
       },
       "ReadingGoalForm": {
         "properties": {
@@ -7941,6 +8154,48 @@
           "initiatives"
         ],
         "title": "TasksSeries"
+      },
+      "UpdateMergeRequest": {
+        "properties": {
+          "rtype": {
+            "type": "string",
+            "const": "update-request",
+            "title": "Rtype"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "comment",
+              "claim",
+              "unassign",
+              "approve",
+              "decline"
+            ],
+            "title": "Action"
+          },
+          "mrid": {
+            "type": "integer",
+            "title": "Mrid"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rtype",
+          "action",
+          "mrid"
+        ],
+        "title": "UpdateMergeRequest"
       },
       "ValidationError": {
         "properties": {
