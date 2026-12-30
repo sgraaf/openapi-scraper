@@ -1090,23 +1090,46 @@
         }
       }
     },
-    "/ollama/api/show": {
+    "/ollama/api/show/{url_idx}": {
       "post": {
         "tags": [
           "ollama"
         ],
         "summary": "Show Model Info",
-        "description": "Retrieve model metadata from the Ollama backend.",
-        "operationId": "show_model_info_ollama_api_show_post",
+        "description": "Retrieve model metadata from the Ollama backend, or from the given one (admins only).",
+        "operationId": "show_model_info_ollama_api_show__url_idx__post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url_idx",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Url Idx"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ModelNameForm"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -1127,12 +1150,70 @@
               }
             }
           }
-        },
+        }
+      }
+    },
+    "/ollama/api/show": {
+      "post": {
+        "tags": [
+          "ollama"
+        ],
+        "summary": "Show Model Info",
+        "description": "Retrieve model metadata from the Ollama backend, or from the given one (admins only).",
+        "operationId": "show_model_info_ollama_api_show_post",
         "security": [
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "parameters": [
+          {
+            "name": "url_idx",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Url Idx"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelNameForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/ollama/api/embed/{url_idx}": {
@@ -5681,6 +5762,86 @@
         ]
       }
     },
+    "/api/v1/retrieval/vector/collections": {
+      "get": {
+        "tags": [
+          "retrieval"
+        ],
+        "summary": "Get Vector Collections",
+        "operationId": "get_vector_collections_api_v1_retrieval_vector_collections_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/retrieval/vector/collections/{name}": {
+      "get": {
+        "tags": [
+          "retrieval"
+        ],
+        "summary": "Get Vector Collection",
+        "operationId": "get_vector_collection_api_v1_retrieval_vector_collections__name__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/retrieval/reset/db": {
       "post": {
         "tags": [
@@ -7029,6 +7190,64 @@
         }
       }
     },
+    "/api/v1/auths/sessions/refresh/browser": {
+      "post": {
+        "tags": [
+          "auths"
+        ],
+        "summary": "Refresh Browser",
+        "operationId": "refresh_browser_api_v1_auths_sessions_refresh_browser_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrowserRefreshForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auths/sessions/activity": {
+      "post": {
+        "tags": [
+          "auths"
+        ],
+        "summary": "Record Browser Activity",
+        "operationId": "record_browser_activity_api_v1_auths_sessions_activity_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/auths/sessions/{session_id}/request": {
       "get": {
         "tags": [
@@ -7075,6 +7294,42 @@
         }
       }
     },
+    "/api/v1/auths/sessions/{session_id}/login": {
+      "post": {
+        "tags": [
+          "auths"
+        ],
+        "summary": "Begin Device Login",
+        "operationId": "begin_device_login_api_v1_auths_sessions__session_id__login_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auths/sessions/{session_id}/authorize": {
       "post": {
         "tags": [
@@ -7096,6 +7351,16 @@
               "type": "string",
               "format": "uuid",
               "title": "Session Id"
+            }
+          },
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Confirm"
             }
           }
         ],
@@ -7355,6 +7620,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/BearerSessionUserResponse"
+                    },
+                    {
                       "$ref": "#/components/schemas/SessionUserResponse"
                     },
                     {
@@ -7382,6 +7650,96 @@
         }
       }
     },
+    "/api/v1/auths/reauth/options": {
+      "post": {
+        "tags": [
+          "auths"
+        ],
+        "summary": "Confirmation Options",
+        "operationId": "confirmation_options_api_v1_auths_reauth_options_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auths/reauth": {
+      "get": {
+        "tags": [
+          "auths"
+        ],
+        "summary": "Reauthentication Status",
+        "operationId": "reauthentication_status_api_v1_auths_reauth_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "auths"
+        ],
+        "summary": "Reauthenticate",
+        "operationId": "reauthenticate_api_v1_auths_reauth_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReauthenticateForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/auths/signin": {
       "post": {
         "tags": [
@@ -7406,6 +7764,9 @@
               "application/json": {
                 "schema": {
                   "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/BearerSessionUserResponse"
+                    },
                     {
                       "$ref": "#/components/schemas/SessionUserResponse"
                     },
@@ -7458,6 +7819,9 @@
               "application/json": {
                 "schema": {
                   "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/BearerSessionUserResponse"
+                    },
                     {
                       "$ref": "#/components/schemas/SessionUserResponse"
                     },
@@ -8006,6 +8370,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/BearerSessionUserResponse"
+                    },
+                    {
                       "$ref": "#/components/schemas/SessionUserResponse"
                     },
                     {
@@ -8146,6 +8513,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/BearerMfaEnrollmentResponse"
+                    },
+                    {
                       "$ref": "#/components/schemas/MfaEnrollmentResponse"
                     },
                     {
@@ -8193,7 +8563,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SessionUserResponse"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/BearerSessionUserResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SessionUserResponse"
+                    }
+                  ],
+                  "title": "Response Verify Mfa Challenge Api V1 Auths Mfa Verify Post"
                 }
               }
             }
@@ -8452,6 +8830,22 @@
                 }
               ],
               "title": "Group Id"
+            }
+          },
+          {
+            "name": "archived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Archived"
             }
           }
         ],
@@ -9265,6 +9659,31 @@
         }
       }
     },
+    "/api/v1/users/usage/daily": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Get User Daily Usage By Session User",
+        "description": "The last year day by day, without the lifetime totals that take every message to work out.",
+        "operationId": "get_user_daily_usage_by_session_user_api_v1_users_usage_daily_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/users/{user_id}": {
       "get": {
         "tags": [
@@ -9797,6 +10216,100 @@
         }
       }
     },
+    "/api/v1/users/{user_id}/archive": {
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Archive User By Id",
+        "operationId": "archive_user_by_id_api_v1_users__user_id__archive_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/{user_id}/restore": {
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Restore User By Id",
+        "operationId": "restore_user_by_id_api_v1_users__user_id__restore_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/users/{user_id}/groups": {
       "get": {
         "tags": [
@@ -9873,6 +10386,55 @@
             "schema": {
               "type": "string",
               "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/activity/waiting": {
+      "get": {
+        "tags": [
+          "activity"
+        ],
+        "summary": "Get Waiting Chats",
+        "description": "The user's own chats that stopped until they approve a tool call or answer a question, newest first.",
+        "operationId": "get_waiting_chats_api_v1_activity_waiting_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 5,
+              "title": "Limit"
             }
           }
         ],
@@ -9987,6 +10549,39 @@
                 }
               ],
               "title": "Sort"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "User Id"
             }
           }
         ],
@@ -10700,6 +11295,22 @@
               ],
               "default": 1,
               "title": "Page"
+            }
+          },
+          {
+            "name": "archived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Archived"
             }
           }
         ],
@@ -13020,6 +13631,22 @@
               ],
               "title": "Direction"
             }
+          },
+          {
+            "name": "archived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Archived"
+            }
           }
         ],
         "responses": {
@@ -14131,7 +14758,7 @@
           "chats"
         ],
         "summary": "Get Chat Children",
-        "description": "The user's sub-agents and scheduled timers of a chat.",
+        "description": "The user's subagents, background commands and scheduled timers of a chat.",
         "operationId": "get_chat_children_api_v1_chats__id__children_get",
         "security": [
           {
@@ -15719,7 +16346,8 @@
                 "tool",
                 "note",
                 "chat",
-                "task"
+                "task",
+                "canvas"
               ],
               "type": "string",
               "title": "Resource Type"
@@ -15783,7 +16411,8 @@
                 "tool",
                 "note",
                 "chat",
-                "task"
+                "task",
+                "canvas"
               ],
               "type": "string",
               "title": "Resource Type"
@@ -15858,7 +16487,8 @@
                 "tool",
                 "note",
                 "chat",
-                "task"
+                "task",
+                "canvas"
               ],
               "type": "string",
               "title": "Resource Type"
@@ -16561,6 +17191,22 @@
             }
           },
           {
+            "name": "folder_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Folder Id"
+            }
+          },
+          {
             "name": "tag_ids",
             "in": "query",
             "required": false,
@@ -16571,6 +17217,19 @@
               },
               "default": [],
               "title": "Tag Ids"
+            }
+          },
+          {
+            "name": "owner_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Owner Ids"
             }
           }
         ],
@@ -16627,6 +17286,22 @@
               ],
               "title": "Permission"
             }
+          },
+          {
+            "name": "folder_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Folder Id"
+            }
           }
         ],
         "responses": {
@@ -16656,6 +17331,95 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/notes/owners": {
+      "get": {
+        "tags": [
+          "notes"
+        ],
+        "summary": "Get Note Owners",
+        "description": "Who owns the notes the list shows, you first, for its owner filter.",
+        "operationId": "get_note_owners_api_v1_notes_owners_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "permission",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Permission"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Note Owners Api V1 Notes Owners Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notes/graph": {
+      "get": {
+        "tags": [
+          "notes"
+        ],
+        "summary": "Get Note Graph",
+        "description": "Pages the user can read and the links between them, for the graph view.",
+        "operationId": "get_note_graph_api_v1_notes_graph_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Note Graph Api V1 Notes Graph Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
       }
     },
     "/api/v1/notes/{id}/tags": {
@@ -16978,6 +17742,260 @@
                     }
                   ],
                   "title": "Response Get Note By Id Api V1 Notes  Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notes/{id}/backlinks": {
+      "get": {
+        "tags": [
+          "notes"
+        ],
+        "summary": "Get Note Backlinks",
+        "description": "Links into this page from notes the user can read.",
+        "operationId": "get_note_backlinks_api_v1_notes__id__backlinks_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "page_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Page Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Note Backlinks Api V1 Notes  Id  Backlinks Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notes/{id}/history": {
+      "get": {
+        "tags": [
+          "notes"
+        ],
+        "summary": "Get Note History",
+        "description": "A page's history, newest first, without the snapshots.",
+        "operationId": "get_note_history_api_v1_notes__id__history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "page_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Page Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Note History Api V1 Notes  Id  History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notes/{id}/history/{history_id}": {
+      "get": {
+        "tags": [
+          "notes"
+        ],
+        "summary": "Get Note History By Id",
+        "operationId": "get_note_history_by_id_api_v1_notes__id__history__history_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "history_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "History Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Note History By Id Api V1 Notes  Id  History  History Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notes/{id}/history/{history_id}/restore": {
+      "post": {
+        "tags": [
+          "notes"
+        ],
+        "summary": "Restore Note History By Id",
+        "description": "Replace the page with a snapshot; the current content is kept in history first.",
+        "operationId": "restore_note_history_by_id_api_v1_notes__id__history__history_id__restore_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "history_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "History Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/NoteModel"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Restore Note History By Id Api V1 Notes  Id  History  History Id  Restore Post"
                 }
               }
             }
@@ -17493,6 +18511,1811 @@
         }
       }
     },
+    "/api/v1/canvases/search": {
+      "get": {
+        "tags": [
+          "canvases"
+        ],
+        "summary": "Search Canvases",
+        "operationId": "search_canvases_api_v1_canvases_search_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Query"
+            }
+          },
+          {
+            "name": "view_option",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "View Option"
+            }
+          },
+          {
+            "name": "permission",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Permission"
+            }
+          },
+          {
+            "name": "order_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Order By"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Direction"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "folder_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Folder Id"
+            }
+          },
+          {
+            "name": "owner_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Owner Ids"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CanvasListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/canvases/owners": {
+      "get": {
+        "tags": [
+          "canvases"
+        ],
+        "summary": "Get Canvas Owners",
+        "description": "Who owns the canvases the list shows, you first, for its owner filter.",
+        "operationId": "get_canvas_owners_api_v1_canvases_owners_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Canvas Owners Api V1 Canvases Owners Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/canvases/create": {
+      "post": {
+        "tags": [
+          "canvases"
+        ],
+        "summary": "Create Canvas",
+        "operationId": "create_canvas_api_v1_canvases_create_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CanvasForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CanvasModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/canvases/{id}": {
+      "get": {
+        "tags": [
+          "canvases"
+        ],
+        "summary": "Get Canvas By Id",
+        "operationId": "get_canvas_by_id_api_v1_canvases__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CanvasResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/canvases/{id}/refs": {
+      "get": {
+        "tags": [
+          "canvases"
+        ],
+        "summary": "Get Canvas Refs",
+        "description": "The live state of the tasks, notes, chats and people the canvas points at, as this user may see them.",
+        "operationId": "get_canvas_refs_api_v1_canvases__id__refs_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Canvas Refs Api V1 Canvases  Id  Refs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/canvases/{id}/update": {
+      "post": {
+        "tags": [
+          "canvases"
+        ],
+        "summary": "Update Canvas By Id",
+        "operationId": "update_canvas_by_id_api_v1_canvases__id__update_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CanvasUpdateForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CanvasModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/canvases/{id}/folder": {
+      "post": {
+        "tags": [
+          "canvases"
+        ],
+        "summary": "Update Canvas Folder Id By Id",
+        "operationId": "update_canvas_folder_id_by_id_api_v1_canvases__id__folder_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CanvasFolderIdForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CanvasModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/canvases/{id}/access/update": {
+      "post": {
+        "tags": [
+          "canvases"
+        ],
+        "summary": "Update Canvas Access By Id",
+        "operationId": "update_canvas_access_by_id_api_v1_canvases__id__access_update_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CanvasAccessGrantsForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CanvasModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/canvases/{id}/delete": {
+      "delete": {
+        "tags": [
+          "canvases"
+        ],
+        "summary": "Delete Canvas By Id",
+        "operationId": "delete_canvas_by_id_api_v1_canvases__id__delete_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Delete Canvas By Id Api V1 Canvases  Id  Delete Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/view/{token}/{path}": {
+      "get": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Get Artifact View File",
+        "operationId": "get_artifact_view_file_api_v1_artifacts_view__token___path__get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/search": {
+      "get": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Search Artifacts",
+        "operationId": "search_artifacts_api_v1_artifacts_search_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Query"
+            }
+          },
+          {
+            "name": "view_option",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "View Option"
+            }
+          },
+          {
+            "name": "permission",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Permission"
+            }
+          },
+          {
+            "name": "order_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Order By"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Direction"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "folder_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Folder Id"
+            }
+          },
+          {
+            "name": "owner_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Owner Ids"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/owners": {
+      "get": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Get Artifact Owners",
+        "description": "Who owns the artifacts the list shows, you first, for its owner filter.",
+        "operationId": "get_artifact_owners_api_v1_artifacts_owners_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Artifact Owners Api V1 Artifacts Owners Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/artifacts/create": {
+      "post": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Create New Artifact",
+        "operationId": "create_new_artifact_api_v1_artifacts_create_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtifactForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/artifacts/{id}": {
+      "get": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Get Artifact By Id",
+        "operationId": "get_artifact_by_id_api_v1_artifacts__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/update": {
+      "post": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Update Artifact By Id",
+        "operationId": "update_artifact_by_id_api_v1_artifacts__id__update_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtifactUpdateForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/folder": {
+      "post": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Update Artifact Folder Id By Id",
+        "operationId": "update_artifact_folder_id_by_id_api_v1_artifacts__id__folder_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtifactFolderIdForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/access/update": {
+      "post": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Update Artifact Access By Id",
+        "operationId": "update_artifact_access_by_id_api_v1_artifacts__id__access_update_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtifactAccessGrantsForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/delete": {
+      "delete": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Delete Artifact By Id",
+        "operationId": "delete_artifact_by_id_api_v1_artifacts__id__delete_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Delete Artifact By Id Api V1 Artifacts  Id  Delete Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/view": {
+      "post": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "View Artifact",
+        "operationId": "view_artifact_api_v1_artifacts__id__view_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtifactViewForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response View Artifact Api V1 Artifacts  Id  View Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/state": {
+      "get": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Get Artifact State",
+        "operationId": "get_artifact_state_api_v1_artifacts__id__state_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Artifact State Api V1 Artifacts  Id  State Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/state/update": {
+      "post": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Update Artifact State",
+        "operationId": "update_artifact_state_api_v1_artifacts__id__state_update_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtifactStateForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Update Artifact State Api V1 Artifacts  Id  State Update Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/call": {
+      "post": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Call Tool",
+        "operationId": "call_tool_api_v1_artifacts__id__call_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtifactCallForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/preview": {
+      "get": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Get Preview",
+        "operationId": "get_preview_api_v1_artifacts__id__preview_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Set Preview",
+        "operationId": "set_preview_api_v1_artifacts__id__preview_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_set_preview_api_v1_artifacts__id__preview_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Set Preview Api V1 Artifacts  Id  Preview Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/history": {
+      "get": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Get Artifact History",
+        "operationId": "get_artifact_history_api_v1_artifacts__id__history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArtifactHistoryResponse"
+                  },
+                  "title": "Response Get Artifact History Api V1 Artifacts  Id  History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/history/{history_id}": {
+      "get": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Get Artifact History Entry",
+        "operationId": "get_artifact_history_entry_api_v1_artifacts__id__history__history_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "history_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "History Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactHistoryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Delete Artifact History Entry",
+        "operationId": "delete_artifact_history_entry_api_v1_artifacts__id__history__history_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "history_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "History Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Delete Artifact History Entry Api V1 Artifacts  Id  History  History Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/update/version": {
+      "post": {
+        "tags": [
+          "artifacts"
+        ],
+        "summary": "Set Version",
+        "operationId": "set_version_api_v1_artifacts__id__update_version_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtifactVersionUpdateForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pins/": {
+      "get": {
+        "tags": [
+          "pins"
+        ],
+        "summary": "Get Pins",
+        "description": "What the user pinned and can still open. Pinned chats come with the chats.",
+        "operationId": "get_pins_api_v1_pins__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PinModel"
+                  },
+                  "type": "array",
+                  "title": "Response Get Pins Api V1 Pins  Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "pins"
+        ],
+        "summary": "Pin Resource",
+        "operationId": "pin_resource_api_v1_pins__post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PinForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Pin Resource Api V1 Pins  Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pins/{resource_type}/{resource_id}": {
+      "delete": {
+        "tags": [
+          "pins"
+        ],
+        "summary": "Unpin Resource",
+        "operationId": "unpin_resource_api_v1_pins__resource_type___resource_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resource_type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "folder",
+                "note",
+                "canvas",
+                "artifact"
+              ],
+              "type": "string",
+              "title": "Resource Type"
+            }
+          },
+          {
+            "name": "resource_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Resource Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Unpin Resource Api V1 Pins  Resource Type   Resource Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/search": {
       "get": {
         "tags": [
@@ -17646,6 +20469,32 @@
             "in": "query",
             "required": false,
             "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Tag"
+            }
+          },
+          {
+            "name": "owner_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Owner Ids"
+            }
+          },
+          {
+            "name": "permission",
+            "in": "query",
+            "required": false,
+            "schema": {
               "anyOf": [
                 {
                   "type": "string"
@@ -17654,7 +20503,7 @@
                   "type": "null"
                 }
               ],
-              "title": "Tag"
+              "title": "Permission"
             }
           },
           {
@@ -17867,6 +20716,38 @@
                   },
                   "type": "array",
                   "title": "Response Get Model Tags Api V1 Models Tags Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/models/owners": {
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "summary": "Get Model Owners",
+        "description": "Who owns the models the workspace list shows, you first, for its owner filter.",
+        "operationId": "get_model_owners_api_v1_models_owners_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Model Owners Api V1 Models Owners Get"
                 }
               }
             }
@@ -19150,6 +22031,38 @@
         }
       }
     },
+    "/api/v1/knowledge/owners": {
+      "get": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "Get Knowledge Base Owners",
+        "description": "Who owns the knowledge bases the workspace list shows, you first, for its owner filter.",
+        "operationId": "get_knowledge_base_owners_api_v1_knowledge_owners_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Knowledge Base Owners Api V1 Knowledge Owners Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/knowledge/search": {
       "get": {
         "tags": [
@@ -19209,6 +22122,35 @@
                 }
               ],
               "title": "Source"
+            }
+          },
+          {
+            "name": "owner_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Owner Ids"
+            }
+          },
+          {
+            "name": "permission",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Permission"
             }
           },
           {
@@ -20320,6 +23262,58 @@
         }
       }
     },
+    "/api/v1/knowledge/{id}/files/failed": {
+      "get": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "Get Failed Knowledge Files",
+        "description": "Return the user's own uploads to this knowledge base that failed to process.",
+        "operationId": "get_failed_knowledge_files_api_v1_knowledge__id__files_failed_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FileModelResponse"
+                  },
+                  "title": "Response Get Failed Knowledge Files Api V1 Knowledge  Id  Files Failed Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/knowledge/{id}/files": {
       "get": {
         "tags": [
@@ -21403,6 +24397,38 @@
         ]
       }
     },
+    "/api/v1/prompts/owners": {
+      "get": {
+        "tags": [
+          "prompts"
+        ],
+        "summary": "Get Prompt Owners",
+        "description": "Who owns the prompts the workspace list shows, you first, for its owner filter.",
+        "operationId": "get_prompt_owners_api_v1_prompts_owners_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Prompt Owners Api V1 Prompts Owners Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/prompts/list": {
       "get": {
         "tags": [
@@ -21453,6 +24479,32 @@
             "in": "query",
             "required": false,
             "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Tag"
+            }
+          },
+          {
+            "name": "owner_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Owner Ids"
+            }
+          },
+          {
+            "name": "permission",
+            "in": "query",
+            "required": false,
+            "schema": {
               "anyOf": [
                 {
                   "type": "string"
@@ -21461,7 +24513,7 @@
                   "type": "null"
                 }
               ],
-              "title": "Tag"
+              "title": "Permission"
             }
           },
           {
@@ -23700,6 +26752,38 @@
         }
       }
     },
+    "/api/v1/skills/owners": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "Get Skill Owners",
+        "description": "Who owns the skills the workspace list shows, you first, for its owner filter.",
+        "operationId": "get_skill_owners_api_v1_skills_owners_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Skill Owners Api V1 Skills Owners Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/skills/list": {
       "get": {
         "tags": [
@@ -23743,6 +26827,35 @@
                 }
               ],
               "title": "View Option"
+            }
+          },
+          {
+            "name": "owner_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Owner Ids"
+            }
+          },
+          {
+            "name": "permission",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Permission"
             }
           },
           {
@@ -24923,28 +28036,57 @@
           "memories"
         ],
         "summary": "Get Memories",
+        "description": "The user's account memories, or with folder_id, the folder's memories, whoever added them.",
         "operationId": "get_memories_api_v1_memories__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "folder_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Folder Id"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/MemoryModel"
-                  },
                   "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MemoryUserResponse"
+                  },
                   "title": "Response Get Memories Api V1 Memories  Get"
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
           }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/memories/add": {
@@ -25433,6 +28575,7 @@
           "folders"
         ],
         "summary": "Get Folders",
+        "description": "Get the user's own folders and the ones shared with them.",
         "operationId": "get_folders_api_v1_folders__get",
         "responses": {
           "200": {
@@ -25518,31 +28661,6 @@
                   "type": "array",
                   "title": "Response Get Active Folders Api V1 Folders Active Get"
                 }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
-      }
-    },
-    "/api/v1/folders/shared": {
-      "get": {
-        "tags": [
-          "folders"
-        ],
-        "summary": "Get Shared Folders",
-        "description": "Get folders shared with or by the current user.",
-        "operationId": "get_shared_folders_api_v1_folders_shared_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
               }
             }
           }
@@ -26314,6 +29432,82 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FolderNoteListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/folders/{id}/library": {
+      "get": {
+        "tags": [
+          "folders"
+        ],
+        "summary": "Get Folder Library",
+        "description": "The folder's notes, canvases and artifacts in one list, last changed first, whoever made them.",
+        "operationId": "get_folder_library_api_v1_folders__id__library_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Query"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FolderLibraryResponse"
                 }
               }
             }
@@ -28274,7 +31468,7 @@
           "tasks"
         ],
         "summary": "Get Task Assignees",
-        "description": "Who a task in this folder can be assigned to: everyone who can edit the folder.",
+        "description": "Everyone who can edit the folder, plus archived people still holding tasks here when there is no search.",
         "operationId": "get_task_assignees_api_v1_tasks_assignees_get",
         "security": [
           {
@@ -33218,50 +36412,6 @@
         }
       }
     },
-    "/api/v1/utils/code/format": {
-      "post": {
-        "tags": [
-          "utils"
-        ],
-        "summary": "Format Code",
-        "operationId": "format_code_api_v1_utils_code_format_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CodeForm"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
-      }
-    },
     "/api/v1/utils/code/execute": {
       "post": {
         "tags": [
@@ -33312,7 +36462,7 @@
           "utils"
         ],
         "summary": "Download Db",
-        "description": "Download the raw SQLite database file (admin-only, SQLite deployments only).",
+        "description": "Download a snapshot of the SQLite database (admin-only, SQLite deployments only).",
         "operationId": "download_db_api_v1_utils_db_download_get",
         "responses": {
           "200": {
@@ -34396,7 +37546,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/InstallForm"
+                "$ref": "#/components/schemas/open_webui__routers__machines__InstallForm"
               }
             }
           }
@@ -35894,6 +39044,711 @@
         }
       }
     },
+    "/api/v1/runtimes/probe": {
+      "post": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Probe",
+        "operationId": "probe_api_v1_runtimes_probe_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TargetForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/runtimes/": {
+      "get": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "List Runtimes",
+        "operationId": "list_runtimes_api_v1_runtimes__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Install",
+        "operationId": "install_api_v1_runtimes__post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/open_webui__routers__runtimes__InstallForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/runtimes/{runtime_id}/enabled": {
+      "post": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Set Enabled",
+        "operationId": "set_enabled_api_v1_runtimes__runtime_id__enabled_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "runtime_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Runtime Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnabledForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runtimes/{runtime_id}/update": {
+      "post": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Update",
+        "operationId": "update_api_v1_runtimes__runtime_id__update_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "runtime_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Runtime Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runtimes/{runtime_id}/restart": {
+      "post": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Restart",
+        "operationId": "restart_api_v1_runtimes__runtime_id__restart_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "runtime_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Runtime Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runtimes/{runtime_id}/logs": {
+      "get": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Runtime Logs",
+        "operationId": "runtime_logs_api_v1_runtimes__runtime_id__logs_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "runtime_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Runtime Id"
+            }
+          },
+          {
+            "name": "lines",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 200,
+              "title": "Lines"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runtimes/{runtime_id}": {
+      "delete": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Uninstall",
+        "operationId": "uninstall_api_v1_runtimes__runtime_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "runtime_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Runtime Id"
+            }
+          },
+          {
+            "name": "force",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Force"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runtimes/huggingface/search": {
+      "get": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Huggingface Search",
+        "operationId": "huggingface_search_api_v1_runtimes_huggingface_search_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runtimes/huggingface": {
+      "get": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Huggingface Variants",
+        "operationId": "huggingface_variants_api_v1_runtimes_huggingface_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "repo",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Repo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runtimes/{runtime_id}/models": {
+      "get": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "List Models",
+        "operationId": "list_models_api_v1_runtimes__runtime_id__models_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "runtime_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Runtime Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Pull Model",
+        "operationId": "pull_model_api_v1_runtimes__runtime_id__models_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "runtime_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Runtime Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PullForm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runtimes/{runtime_id}/models/{name}": {
+      "get": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Model Info",
+        "operationId": "model_info_api_v1_runtimes__runtime_id__models__name__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "runtime_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Runtime Id"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Delete Model",
+        "operationId": "delete_model_api_v1_runtimes__runtime_id__models__name__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "runtime_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Runtime Id"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runtimes/{runtime_id}/models/pull": {
+      "delete": {
+        "tags": [
+          "runtimes"
+        ],
+        "summary": "Cancel Pull",
+        "operationId": "cancel_pull_api_v1_runtimes__runtime_id__models_pull_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "runtime_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Runtime Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/list": {
       "get": {
         "tags": [
@@ -35986,6 +39841,19 @@
               "default": "all",
               "title": "View"
             }
+          },
+          {
+            "name": "owner_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Owner Ids"
+            }
           }
         ],
         "responses": {
@@ -36008,6 +39876,38 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/automations/owners": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Get Automation Owners",
+        "description": "Who owns the automations the list shows, you first, for its owner filter.",
+        "operationId": "get_automation_owners_api_v1_automations_owners_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Automation Owners Api V1 Automations Owners Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
       }
     },
     "/api/v1/automations/models": {
@@ -36600,6 +40500,52 @@
                 "schema": {
                   "$ref": "#/components/schemas/AutomationResponse"
                 }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/result": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Get Automation Result",
+        "description": "The last run and what it answered, for the owner: the chat it ran in is theirs alone.",
+        "operationId": "get_automation_result_api_v1_automations__id__result_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           },
@@ -39384,6 +43330,43 @@
         }
       }
     },
+    "/oauth/{provider}/reauth": {
+      "get": {
+        "summary": "Oauth Reauthenticate",
+        "operationId": "oauth_reauthenticate_oauth__provider__reauth_get",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Provider"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/oauth/{provider}/login": {
       "get": {
         "summary": "Oauth Login",
@@ -40112,9 +44095,19 @@
             ],
             "title": "I18N"
           },
-          "JWT_EXPIRES_IN": {
+          "ENABLE_REAUTHENTICATION": {
+            "type": "boolean",
+            "title": "Enable Reauthentication",
+            "default": true
+          },
+          "REAUTHENTICATION_MAX_AGE": {
             "type": "string",
-            "title": "Jwt Expires In"
+            "title": "Reauthentication Max Age",
+            "default": "5m"
+          },
+          "BROWSER_SESSION_MAX_AGE": {
+            "type": "string",
+            "title": "Browser Session Max Age"
           },
           "ENABLE_COMMUNITY_SHARING": {
             "type": "boolean",
@@ -40217,6 +44210,16 @@
             "title": "Enable Tasks",
             "default": false
           },
+          "ENABLE_CANVAS": {
+            "type": "boolean",
+            "title": "Enable Canvas",
+            "default": true
+          },
+          "ENABLE_ARTIFACTS": {
+            "type": "boolean",
+            "title": "Enable Artifacts",
+            "default": true
+          },
           "ENABLE_COMMENTS": {
             "type": "boolean",
             "title": "Enable Comments",
@@ -40236,6 +44239,11 @@
             "type": "boolean",
             "title": "Enable Apps",
             "default": false
+          },
+          "ENABLE_TETHER": {
+            "type": "boolean",
+            "title": "Enable Tether",
+            "default": true
           },
           "CHANNEL_MODEL_RESPONSE_MODE": {
             "type": "string",
@@ -40388,7 +44396,7 @@
           "API_KEYS_ALLOWED_ENDPOINTS",
           "DEFAULT_USER_ROLE",
           "DEFAULT_GROUP_ID",
-          "JWT_EXPIRES_IN",
+          "BROWSER_SESSION_MAX_AGE",
           "ENABLE_COMMUNITY_SHARING",
           "ENABLE_MESSAGE_RATING",
           "ENABLE_FOLDERS",
@@ -40846,6 +44854,436 @@
         "additionalProperties": false,
         "type": "object",
         "title": "AppUpdateForm"
+      },
+      "ArtifactAccessGrantsForm": {
+        "properties": {
+          "access_grants": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Access Grants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_grants"
+        ],
+        "title": "ArtifactAccessGrantsForm"
+      },
+      "ArtifactCallForm": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "arguments": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Arguments",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "ArtifactCallForm"
+      },
+      "ArtifactFolderIdForm": {
+        "properties": {
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          }
+        },
+        "type": "object",
+        "title": "ArtifactFolderIdForm"
+      },
+      "ArtifactForm": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "operations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Operations"
+          },
+          "tools": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tools",
+            "default": []
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "access_grants": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Access Grants"
+          },
+          "commit_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "operations"
+        ],
+        "title": "ArtifactForm"
+      },
+      "ArtifactHistoryResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "artifact_id": {
+            "type": "string",
+            "title": "Artifact Id"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "commit_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit Message"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "user": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "artifact_id",
+          "user_id",
+          "created_at"
+        ],
+        "title": "ArtifactHistoryResponse"
+      },
+      "ArtifactListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ArtifactResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "ArtifactListResponse"
+      },
+      "ArtifactResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data"
+          },
+          "version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version Id"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "access_grants": {
+            "items": {
+              "$ref": "#/components/schemas/AccessGrantModel"
+            },
+            "type": "array",
+            "title": "Access Grants"
+          },
+          "write_access": {
+            "type": "boolean",
+            "title": "Write Access",
+            "default": false
+          },
+          "user": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/open_webui__models__users__UserResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "integer",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "user_id",
+          "title",
+          "data",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ArtifactResponse",
+        "description": "An artifact as the app shows it: which files it has, never where they are stored."
+      },
+      "ArtifactStateForm": {
+        "properties": {
+          "changes": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Changes"
+          },
+          "client_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "changes"
+        ],
+        "title": "ArtifactStateForm"
+      },
+      "ArtifactUpdateForm": {
+        "properties": {
+          "expected_version_id": {
+            "type": "string",
+            "title": "Expected Version Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "operations": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operations"
+          },
+          "tools": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tools"
+          },
+          "commit_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "expected_version_id"
+        ],
+        "title": "ArtifactUpdateForm"
+      },
+      "ArtifactVersionUpdateForm": {
+        "properties": {
+          "version_id": {
+            "type": "string",
+            "title": "Version Id"
+          },
+          "expected_version_id": {
+            "type": "string",
+            "title": "Expected Version Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version_id",
+          "expected_version_id"
+        ],
+        "title": "ArtifactVersionUpdateForm"
+      },
+      "ArtifactViewForm": {
+        "properties": {
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          },
+          "version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "origin"
+        ],
+        "title": "ArtifactViewForm"
       },
       "AudioConfigUpdateForm": {
         "properties": {
@@ -41732,6 +46170,146 @@
         ],
         "title": "BatchProcessFilesResult"
       },
+      "BearerMfaEnrollmentResponse": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "profile_image_url": {
+            "type": "string",
+            "title": "Profile Image Url"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "permissions": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Permissions"
+          },
+          "recovery_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Recovery Codes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "token_type",
+          "id",
+          "name",
+          "role",
+          "email",
+          "profile_image_url",
+          "recovery_codes"
+        ],
+        "title": "BearerMfaEnrollmentResponse"
+      },
+      "BearerSessionUserResponse": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "profile_image_url": {
+            "type": "string",
+            "title": "Profile Image Url"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "permissions": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Permissions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "token_type",
+          "id",
+          "name",
+          "role",
+          "email",
+          "profile_image_url"
+        ],
+        "title": "BearerSessionUserResponse"
+      },
       "Body_import_calendar_file_api_v1_calendars__calendar_id__import_post": {
         "properties": {
           "file": {
@@ -41784,6 +46362,25 @@
           "files"
         ],
         "title": "Body_preview_skill_import_api_v1_skills_import_preview_post"
+      },
+      "Body_set_preview_api_v1_artifacts__id__preview_post": {
+        "properties": {
+          "version_id": {
+            "type": "string",
+            "title": "Version Id"
+          },
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version_id",
+          "file"
+        ],
+        "title": "Body_set_preview_api_v1_artifacts__id__preview_post"
       },
       "Body_transcription_api_v1_audio_transcriptions_post": {
         "properties": {
@@ -41899,6 +46496,76 @@
           "file"
         ],
         "title": "Body_upload_pipeline_api_v1_pipelines_upload_post"
+      },
+      "BrowserProof": {
+        "properties": {
+          "issued_at": {
+            "type": "integer",
+            "title": "Issued At"
+          },
+          "signature": {
+            "type": "string",
+            "maxLength": 88,
+            "title": "Signature"
+          },
+          "public_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 88
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Public Key"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "issued_at",
+          "signature"
+        ],
+        "title": "BrowserProof"
+      },
+      "BrowserRefreshForm": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "proof": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BrowserProof"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "socket_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Socket Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id"
+        ],
+        "title": "BrowserRefreshForm"
       },
       "CalDAVAccountForm": {
         "properties": {
@@ -42986,6 +47653,381 @@
         "type": "object",
         "title": "CalendarUpdateForm"
       },
+      "CanvasAccessGrantsForm": {
+        "properties": {
+          "access_grants": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Access Grants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_grants"
+        ],
+        "title": "CanvasAccessGrantsForm"
+      },
+      "CanvasFolderIdForm": {
+        "properties": {
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          }
+        },
+        "type": "object",
+        "title": "CanvasFolderIdForm"
+      },
+      "CanvasForm": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "access_grants": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Access Grants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "CanvasForm"
+      },
+      "CanvasListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CanvasUserResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "CanvasListResponse"
+      },
+      "CanvasModel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "access_grants": {
+            "items": {
+              "$ref": "#/components/schemas/AccessGrantModel"
+            },
+            "type": "array",
+            "title": "Access Grants"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "integer",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "user_id",
+          "title",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "CanvasModel"
+      },
+      "CanvasResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "access_grants": {
+            "items": {
+              "$ref": "#/components/schemas/AccessGrantModel"
+            },
+            "type": "array",
+            "title": "Access Grants"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "integer",
+            "title": "Updated At"
+          },
+          "write_access": {
+            "type": "boolean",
+            "title": "Write Access",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "user_id",
+          "title",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "CanvasResponse"
+      },
+      "CanvasUpdateForm": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          }
+        },
+        "type": "object",
+        "title": "CanvasUpdateForm"
+      },
+      "CanvasUserResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "access_grants": {
+            "items": {
+              "$ref": "#/components/schemas/AccessGrantModel"
+            },
+            "type": "array",
+            "title": "Access Grants"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "integer",
+            "title": "Updated At"
+          },
+          "user": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/open_webui__models__users__UserResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "user_id",
+          "title",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "CanvasUserResponse"
+      },
       "ChannelAccessGrantsForm": {
         "properties": {
           "access_grants": {
@@ -43609,6 +48651,17 @@
             "type": "boolean",
             "title": "Is Active",
             "default": false
+          },
+          "archived_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
           }
         },
         "type": "object",
@@ -44096,6 +49149,7 @@
             "type": "string",
             "enum": [
               "subagent",
+              "process",
               "timer"
             ],
             "title": "Type"
@@ -45777,7 +50831,8 @@
               "tool",
               "note",
               "chat",
-              "task"
+              "task",
+              "canvas"
             ],
             "title": "Resource Type"
           },
@@ -45793,7 +50848,8 @@
                 "type": "string",
                 "enum": [
                   "note_page",
-                  "chat_message"
+                  "chat_message",
+                  "canvas_node"
                 ]
               },
               {
@@ -45823,6 +50879,16 @@
                 "type": "null"
               }
             ]
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommentPosition"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -45833,6 +50899,26 @@
           "resource_id"
         ],
         "title": "CommentForm"
+      },
+      "CommentPosition": {
+        "properties": {
+          "x": {
+            "type": "number",
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "title": "Y"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "CommentPosition",
+        "description": "A spot on a canvas: canvas coordinates, or shares of the width and height of the node it targets."
       },
       "CommentReplyForm": {
         "properties": {
@@ -47116,10 +52202,50 @@
                 "type": "string"
               },
               {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
                 "type": "null"
               }
             ],
             "title": "Image"
+          },
+          "video": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Video"
+          },
+          "audio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio"
           }
         },
         "type": "object",
@@ -47307,6 +52433,17 @@
               }
             ],
             "title": "Background"
+          },
+          "mask": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mask"
           }
         },
         "type": "object",
@@ -47421,6 +52558,19 @@
           "RAG_EMBEDDING_MODEL"
         ],
         "title": "EmbeddingModelUpdateForm"
+      },
+      "EnabledForm": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "title": "EnabledForm"
       },
       "EventForm": {
         "properties": {
@@ -47965,6 +53115,16 @@
             "title": "Notes",
             "default": true
           },
+          "canvas": {
+            "type": "boolean",
+            "title": "Canvas",
+            "default": true
+          },
+          "artifacts": {
+            "type": "boolean",
+            "title": "Artifacts",
+            "default": true
+          },
           "channels": {
             "type": "boolean",
             "title": "Channels",
@@ -48029,6 +53189,11 @@
             "type": "boolean",
             "title": "Webhooks",
             "default": false
+          },
+          "tether": {
+            "type": "boolean",
+            "title": "Tether",
+            "default": true
           }
         },
         "type": "object",
@@ -48825,6 +53990,126 @@
         ],
         "title": "FolderIsExpandedForm"
       },
+      "FolderLibraryItem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "note",
+              "canvas",
+              "artifact"
+            ],
+            "title": "Type"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "tags": {
+            "items": {},
+            "type": "array",
+            "title": "Tags",
+            "default": []
+          },
+          "user": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/open_webui__models__users__UserResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "write_access": {
+            "type": "boolean",
+            "title": "Write Access",
+            "default": false
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "integer",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "user_id",
+          "title",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "FolderLibraryItem"
+      },
+      "FolderLibraryResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FolderLibraryItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "FolderLibraryResponse"
+      },
       "FolderMetadataResponse": {
         "properties": {
           "icon": {
@@ -48908,6 +54193,22 @@
             "type": "integer",
             "title": "Unread Count",
             "default": 0
+          },
+          "owner_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Name"
+          },
+          "write_access": {
+            "type": "boolean",
+            "title": "Write Access",
+            "default": false
           },
           "created_at": {
             "type": "integer",
@@ -49340,7 +54641,14 @@
             "title": "Type"
           },
           "content": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Content"
           },
           "meta": {
@@ -49370,7 +54678,6 @@
           "id",
           "name",
           "type",
-          "content",
           "meta",
           "updated_at",
           "created_at"
@@ -50216,6 +55523,17 @@
             "title": "Is Active",
             "default": false
           },
+          "archived_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
+          },
           "membership_type": {
             "type": "string",
             "enum": [
@@ -50555,28 +55873,6 @@
           "config"
         ],
         "title": "ImportConfigForm"
-      },
-      "InstallForm": {
-        "properties": {
-          "deps": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "maxItems": 16,
-            "title": "Deps"
-          },
-          "packages": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "maxItems": 64,
-            "title": "Packages"
-          }
-        },
-        "type": "object",
-        "title": "InstallForm"
       },
       "InstallKeyForm": {
         "properties": {
@@ -52011,6 +57307,92 @@
         "type": "object",
         "title": "MemoryUpdateModel"
       },
+      "MemoryUserResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "user",
+              "context"
+            ],
+            "title": "Type",
+            "default": "context"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta"
+          },
+          "updated_at": {
+            "type": "integer",
+            "title": "Updated At"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "user": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserIdNameResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "user_id",
+          "content",
+          "updated_at",
+          "created_at"
+        ],
+        "title": "MemoryUserResponse"
+      },
       "MessageModel": {
         "properties": {
           "id": {
@@ -53004,14 +58386,6 @@
             "type": "string",
             "title": "Profile Image Url"
           },
-          "token": {
-            "type": "string",
-            "title": "Token"
-          },
-          "token_type": {
-            "type": "string",
-            "title": "Token Type"
-          },
           "expires_at": {
             "anyOf": [
               {
@@ -53050,8 +58424,6 @@
           "role",
           "email",
           "profile_image_url",
-          "token",
-          "token_type",
           "recovery_codes"
         ],
         "title": "MfaEnrollmentResponse"
@@ -55987,6 +61359,30 @@
         "type": "object",
         "title": "PendingUserResponse"
       },
+      "PinForm": {
+        "properties": {
+          "resource_type": {
+            "type": "string",
+            "enum": [
+              "folder",
+              "note",
+              "canvas",
+              "artifact"
+            ],
+            "title": "Resource Type"
+          },
+          "resource_id": {
+            "type": "string",
+            "title": "Resource Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "resource_type",
+          "resource_id"
+        ],
+        "title": "PinForm"
+      },
       "PinMessageForm": {
         "properties": {
           "is_pinned": {
@@ -55999,6 +61395,84 @@
           "is_pinned"
         ],
         "title": "PinMessageForm"
+      },
+      "PinModel": {
+        "properties": {
+          "resource_type": {
+            "type": "string",
+            "enum": [
+              "folder",
+              "note",
+              "canvas",
+              "artifact"
+            ],
+            "title": "Resource Type"
+          },
+          "resource_id": {
+            "type": "string",
+            "title": "Resource Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "resource_type",
+          "resource_id",
+          "title",
+          "created_at"
+        ],
+        "title": "PinModel"
+      },
+      "Pinned": {
+        "properties": {
+          "host": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9.\\-:\\[\\]]{1,253}$",
+            "title": "Host"
+          },
+          "port": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Port",
+            "default": 22
+          },
+          "username": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_.\\-]{0,31}$",
+            "title": "Username"
+          },
+          "host_key": {
+            "type": "string",
+            "pattern": "^ssh-[a-z0-9-]+ [A-Za-z0-9+/=]+$|^ecdsa-sha2-nistp\\d+ [A-Za-z0-9+/=]+$",
+            "title": "Host Key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "host",
+          "username",
+          "host_key"
+        ],
+        "title": "Pinned"
       },
       "ProcessFileForm": {
         "properties": {
@@ -56781,6 +62255,26 @@
         ],
         "title": "ProviderModelOperationForm"
       },
+      "PullForm": {
+        "properties": {
+          "repo": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Repo"
+          },
+          "stem": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Stem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "repo",
+          "stem"
+        ],
+        "title": "PullForm"
+      },
       "PushModelForm": {
         "properties": {
           "model": {
@@ -56994,6 +62488,17 @@
             ],
             "title": "K",
             "default": 1
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
           }
         },
         "type": "object",
@@ -57225,6 +62730,31 @@
         },
         "type": "object",
         "title": "RealtimeConfigForm"
+      },
+      "ReauthenticateForm": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "default": ""
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "title": "Password",
+            "default": "",
+            "writeOnly": true
+          },
+          "authenticator_token": {
+            "type": "string",
+            "format": "password",
+            "title": "Authenticator Token",
+            "default": "",
+            "writeOnly": true
+          }
+        },
+        "type": "object",
+        "title": "ReauthenticateForm"
       },
       "RefreshForm": {
         "properties": {
@@ -57867,14 +63397,6 @@
             "type": "string",
             "title": "Profile Image Url"
           },
-          "token": {
-            "type": "string",
-            "title": "Token"
-          },
-          "token_type": {
-            "type": "string",
-            "title": "Token Type"
-          },
           "expires_at": {
             "anyOf": [
               {
@@ -57950,9 +63472,7 @@
           "name",
           "role",
           "email",
-          "profile_image_url",
-          "token",
-          "token_type"
+          "profile_image_url"
         ],
         "title": "SessionUserInfoResponse"
       },
@@ -57977,14 +63497,6 @@
           "profile_image_url": {
             "type": "string",
             "title": "Profile Image Url"
-          },
-          "token": {
-            "type": "string",
-            "title": "Token"
-          },
-          "token_type": {
-            "type": "string",
-            "title": "Token Type"
           },
           "expires_at": {
             "anyOf": [
@@ -58016,9 +63528,7 @@
           "name",
           "role",
           "email",
-          "profile_image_url",
-          "token",
-          "token_type"
+          "profile_image_url"
         ],
         "title": "SessionUserResponse"
       },
@@ -58223,6 +63733,26 @@
           "public_notes": {
             "type": "boolean",
             "title": "Public Notes",
+            "default": false
+          },
+          "canvas": {
+            "type": "boolean",
+            "title": "Canvas",
+            "default": false
+          },
+          "public_canvas": {
+            "type": "boolean",
+            "title": "Public Canvas",
+            "default": false
+          },
+          "artifacts": {
+            "type": "boolean",
+            "title": "Artifacts",
+            "default": false
+          },
+          "public_artifacts": {
+            "type": "boolean",
+            "title": "Public Artifacts",
             "default": false
           },
           "folders": {
@@ -58826,12 +64356,26 @@
             "title": "Description"
           },
           "content": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Content"
           },
           "data": {
-            "additionalProperties": true,
-            "type": "object",
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Data"
           },
           "version_id": {
@@ -58874,8 +64418,6 @@
           "id",
           "user_id",
           "name",
-          "content",
-          "data",
           "meta",
           "updated_at",
           "created_at"
@@ -59780,6 +65322,30 @@
         ],
         "title": "TagModel"
       },
+      "TargetForm": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^m_[0-9a-f]{8}$",
+            "title": "Id"
+          },
+          "ssh": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Pinned"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "TargetForm"
+      },
       "TaskChatResponse": {
         "properties": {
           "id": {
@@ -59932,6 +65498,18 @@
               }
             ],
             "title": "Due Date"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
           },
           "tags": {
             "items": {
@@ -60419,6 +65997,18 @@
               }
             ],
             "title": "Due Date"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
           }
         },
         "type": "object",
@@ -60582,6 +66172,17 @@
           "role": {
             "type": "string",
             "title": "Role"
+          },
+          "archived_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
           }
         },
         "type": "object",
@@ -62043,6 +67644,28 @@
             ],
             "title": "Scim"
           },
+          "archived_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
+          },
+          "archived_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived By"
+          },
           "last_active_at": {
             "type": "integer",
             "title": "Last Active At"
@@ -62082,6 +67705,24 @@
           "created_at"
         ],
         "title": "UserGroupIdsModel"
+      },
+      "UserIdNameResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "UserIdNameResponse"
       },
       "UserIdNameStatusResponse": {
         "properties": {
@@ -62136,6 +67777,17 @@
               }
             ],
             "title": "Is Active"
+          },
+          "archived_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
           }
         },
         "type": "object",
@@ -62278,6 +67930,17 @@
             "type": "boolean",
             "title": "Is Active",
             "default": false
+          },
+          "archived_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
           }
         },
         "type": "object",
@@ -62475,6 +68138,28 @@
               }
             ],
             "title": "Scim"
+          },
+          "archived_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
+          },
+          "archived_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived By"
           },
           "last_active_at": {
             "type": "integer",
@@ -64505,6 +70190,28 @@
         ],
         "title": "CreateForm"
       },
+      "open_webui__routers__machines__InstallForm": {
+        "properties": {
+          "deps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Deps"
+          },
+          "packages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Packages"
+          }
+        },
+        "type": "object",
+        "title": "InstallForm"
+      },
       "open_webui__routers__ollama__ConnectionVerificationForm": {
         "properties": {
           "url": {
@@ -64895,6 +70602,52 @@
         },
         "type": "object",
         "title": "OpenAIConfigForm"
+      },
+      "open_webui__routers__runtimes__InstallForm": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^m_[0-9a-f]{8}$",
+            "title": "Id"
+          },
+          "ssh": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Pinned"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "llama.cpp",
+              "ollama"
+            ],
+            "title": "Type"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Name",
+            "default": ""
+          },
+          "port": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Port"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "port"
+        ],
+        "title": "InstallForm"
       },
       "open_webui__routers__teams__UserIdsForm": {
         "properties": {
