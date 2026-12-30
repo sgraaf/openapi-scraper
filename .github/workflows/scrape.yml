@@ -67,8 +67,16 @@ jobs:
     - name: Rocket.Chat
       run: |-
         mkdir -p $name
-        for file in $files; do
-          curl -sSfL https://raw.githubusercontent.com/$owner/$repo/$branch/$file.yaml > $name/$file.yaml
+        # Fetch list of .yaml files from upstream repo (fail fast if API is down)
+        upstream_files=$(curl -sSfL https://api.github.com/repos/$owner/$repo/contents/ | jq -r '.[] | select(.type == "file" and (.name | endswith(".yaml"))) | .name')
+        if [ -z "$upstream_files" ]; then
+          echo "Error: No YAML files found upstream"
+          exit 1
+        fi
+        # Sync: remove local files, then download fresh copies from upstream
+        rm -f $name/*.yaml
+        for file in $upstream_files; do
+          curl -sSfL https://raw.githubusercontent.com/$owner/$repo/$branch/$file > $name/$file
         done
         echo 'LATEST_COMMIT_URL='$(curl https://api.github.com/repos/$owner/$repo/commits?sha=$branch | jq .[0].html_url | tr -d \") >> $GITHUB_ENV
       env:
@@ -76,7 +84,6 @@ jobs:
         owner: RocketChat
         repo: Rocket.Chat-Open-API
         branch: main
-        files: authentication content-management integrations marketplace-apps messaging miscellaneous notifications omnichannel rooms settings statistics user-management
     - name: Commit and push if it changed
       run: |-
         git add -A
