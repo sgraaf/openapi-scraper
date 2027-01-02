@@ -4107,7 +4107,7 @@
     "/query.json": {
       "get": {
         "summary": "Query Json",
-        "operationId": "query_json_query_json_get",
+        "operationId": "query_json_query_json_head",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -4121,7 +4121,7 @@
       },
       "head": {
         "summary": "Query Json",
-        "operationId": "query_json_query_json_get",
+        "operationId": "query_json_query_json_head",
         "responses": {
           "200": {
             "description": "Successful Response",
